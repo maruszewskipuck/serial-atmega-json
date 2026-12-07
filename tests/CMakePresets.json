@@ -1,0 +1,87 @@
+{
+    "version": 6,
+    "configurePresets": [
+        {
+            "name": "host-tests",
+            "displayName": "Host Unit Tests & Checks (GCC + Ninja)",
+            "description": "Separate native host build for C firmware unit tests, static analysis, and host-app checks.",
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/../_build/tests",
+            "cacheVariables": {
+                "CMAKE_C_COMPILER": "gcc",
+                "CMAKE_BUILD_TYPE": "Debug",
+                "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+                "ENABLE_CPPCHECK": "ON",
+                "ENABLE_HOST_APP_CHECKS": "ON"
+            }
+        }
+    ],
+    "buildPresets": [
+        {
+            "name": "host-tests",
+            "displayName": "Build Host Tests",
+            "configurePreset": "host-tests"
+        }
+    ],
+    "testPresets": [
+        {
+            "name": "unit",
+            "displayName": "Run C Firmware Unit & Integration Tests",
+            "configurePreset": "host-tests",
+            "filter": {
+                "include": {
+                    "label": "firmware"
+                }
+            },
+            "output": {
+                "outputOnFailure": true
+            }
+        },
+        {
+            "name": "checks",
+            "displayName": "Run All Tests & Checks",
+            "configurePreset": "host-tests",
+            "output": {
+                "outputOnFailure": true
+            }
+        }
+    ],
+    "workflowPresets": [
+        {
+            "name": "unit",
+            "displayName": "Configure, Build, and Run Firmware Unit Tests",
+            "steps": [
+                {
+                    "type": "configure",
+                    "name": "host-tests"
+                },
+                {
+                    "type": "build",
+                    "name": "host-tests"
+                },
+                {
+                    "type": "test",
+                    "name": "unit"
+                }
+            ]
+        },
+        {
+            "name": "checks",
+            "displayName": "Configure, Build, and Run All Tests & Checks",
+            "steps": [
+                {
+                    "type": "configure",
+                    "name": "host-tests"
+                },
+                {
+                    "type": "build",
+                    "name": "host-tests"
+                },
+                {
+                    "type": "test",
+                    "name": "checks"
+                }
+            ]
+        }
+    ]
+}
