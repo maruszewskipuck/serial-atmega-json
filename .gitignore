@@ -1,0 +1,11 @@
+# MPLAB / CMake build artifacts
+_build/
+build/
+out/
+cmake/**/.generated/
+
+# Python virtual environment & caches
+host-app/.venv/
+**/__pycache__/
+*.py[cod]
+*.egg-info/

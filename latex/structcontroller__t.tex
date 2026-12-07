@@ -1,0 +1,49 @@
+\doxysection{Dokumentacja struktury controller\+\_\+t}
+\hypertarget{structcontroller__t}{}\label{structcontroller__t}\index{controller\_t@{controller\_t}}
+
+
+Struktura stanu kontrolera łącząca bufor JSON z tymczasowymi danymi sterującymi.  
+
+
+
+
+{\ttfamily \#include $<$controller.\+h$>$}
+
+\doxysubsubsection*{Pola danych}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{structjson__t}{json\+\_\+t}} \mbox{\hyperlink{structcontroller__t_ae246fe2b68cd5a1e143d81e626cc3009}{json}}
+\item 
+\mbox{\hyperlink{structport__t}{port\+\_\+t}} \mbox{\hyperlink{structcontroller__t_ad74c68dbaf5d95cee976bd84bd5cf1ef}{new\+\_\+port}}
+\item 
+wchar\+\_\+t \mbox{\hyperlink{structcontroller__t_a70a2c1fef4fbe66c1f6802e8ea12fd32}{power}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Opis szczegółowy}
+Struktura stanu kontrolera łącząca bufor JSON z tymczasowymi danymi sterującymi. 
+
+\doxysubsection{Dokumentacja pól}
+\Hypertarget{structcontroller__t_ae246fe2b68cd5a1e143d81e626cc3009}\label{structcontroller__t_ae246fe2b68cd5a1e143d81e626cc3009} 
+\index{controller\_t@{controller\_t}!json@{json}}
+\index{json@{json}!controller\_t@{controller\_t}}
+\doxysubsubsection{\texorpdfstring{json}{json}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structjson__t}{json\+\_\+t}} controller\+\_\+t\+::json}
+
+Bufor oraz stan parsera bieżącego komunikatu JSON. \Hypertarget{structcontroller__t_ad74c68dbaf5d95cee976bd84bd5cf1ef}\label{structcontroller__t_ad74c68dbaf5d95cee976bd84bd5cf1ef} 
+\index{controller\_t@{controller\_t}!new\_port@{new\_port}}
+\index{new\_port@{new\_port}!controller\_t@{controller\_t}}
+\doxysubsubsection{\texorpdfstring{new\_port}{new\_port}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structport__t}{port\+\_\+t}} controller\+\_\+t\+::new\+\_\+port}
+
+Tymczasowa konfiguracja pinu odczytana z ostatniego komunikatu JSON. \Hypertarget{structcontroller__t_a70a2c1fef4fbe66c1f6802e8ea12fd32}\label{structcontroller__t_a70a2c1fef4fbe66c1f6802e8ea12fd32} 
+\index{controller\_t@{controller\_t}!power@{power}}
+\index{power@{power}!controller\_t@{controller\_t}}
+\doxysubsubsection{\texorpdfstring{power}{power}}
+{\footnotesize\ttfamily wchar\+\_\+t controller\+\_\+t\+::power}
+
+Wartość wypełnienia sygnału PWM. 
+
+Dokumentacja dla tej struktury została wygenerowana z pliku\+:\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{controller_8h}{controller.\+h}}\end{DoxyCompactItemize}

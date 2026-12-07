@@ -1,0 +1,297 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pl">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.10.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>My Project: Dokumentacja pliku controller.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">My Project
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Wygenerowano przez Doxygen 1.10.0 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Szukaj');
+  $(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Wczytywanie...</div>
+<div class="SRStatus" id="Searching">Szukanie...</div>
+<div class="SRStatus" id="NoMatches">Brak dopasowań</div>
+</div>
+</div>
+</div>
+</div>
+
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Struktury danych</a> &#124;
+<a href="#define-members">Definicje</a> &#124;
+<a href="#func-members">Funkcje</a> &#124;
+<a href="#var-members">Zmienne</a>  </div>
+  <div class="headertitle"><div class="title">Dokumentacja pliku controller.h</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Definicje struktur i interfejsu warstwy kontrolera (buforowanie i parsowanie komunikatów JSON).  
+<a href="#details">Więcej...</a></p>
+<div class="textblock"><code>#include &quot;jsmn.h&quot;</code><br />
+<code>#include &lt;string.h&gt;</code><br />
+<code>#include &lt;avr/io.h&gt;</code><br />
+<code>#include &lt;stdlib.h&gt;</code><br />
+<code>#include &quot;<a class="el" href="model_8h_source.html">model.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="view_8h_source.html">view.h</a>&quot;</code><br />
+</div>
+<p><a href="controller_8h_source.html">Idź do kodu źródłowego tego pliku.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Struktury danych</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structjson__t.html">json_t</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Struktura przechowująca bufor odbieranego komunikatu JSON oraz stan parsera JSMN.  <a href="structjson__t.html#details">Więcej...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structcontroller__t.html">controller_t</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Struktura stanu kontrolera łącząca bufor JSON z tymczasowymi danymi sterującymi.  <a href="structcontroller__t.html#details">Więcej...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="define-members" name="define-members"></a>
+Definicje</h2></td></tr>
+<tr class="memitem:aeef9c3539ffb9ed912a2976b67b43d68" id="r_aeef9c3539ffb9ed912a2976b67b43d68"><td class="memItemLeft" align="right" valign="top"><a id="aeef9c3539ffb9ed912a2976b67b43d68" name="aeef9c3539ffb9ed912a2976b67b43d68"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><b>JSMN_HEADER</b></td></tr>
+<tr class="separator:aeef9c3539ffb9ed912a2976b67b43d68"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7f89372900c0b54f14b297e1682efc6f" id="r_a7f89372900c0b54f14b297e1682efc6f"><td class="memItemLeft" align="right" valign="top"><a id="a7f89372900c0b54f14b297e1682efc6f" name="a7f89372900c0b54f14b297e1682efc6f"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><b>JSON_SIZE</b>&#160;&#160;&#160;128</td></tr>
+<tr class="separator:a7f89372900c0b54f14b297e1682efc6f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab7f7854fd4adaa2c75a3ea03ec341427" id="r_ab7f7854fd4adaa2c75a3ea03ec341427"><td class="memItemLeft" align="right" valign="top"><a id="ab7f7854fd4adaa2c75a3ea03ec341427" name="ab7f7854fd4adaa2c75a3ea03ec341427"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><b>JSON_TOO_LONG</b>&#160;&#160;&#160;2</td></tr>
+<tr class="separator:ab7f7854fd4adaa2c75a3ea03ec341427"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac5a42e6e3bb816f2e58de3f83ec45cc9" id="r_ac5a42e6e3bb816f2e58de3f83ec45cc9"><td class="memItemLeft" align="right" valign="top"><a id="ac5a42e6e3bb816f2e58de3f83ec45cc9" name="ac5a42e6e3bb816f2e58de3f83ec45cc9"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><b>CHAR_ZERO</b>&#160;&#160;&#160;48</td></tr>
+<tr class="separator:ac5a42e6e3bb816f2e58de3f83ec45cc9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a71970b5ae94ac81e620167cdae053438" id="r_a71970b5ae94ac81e620167cdae053438"><td class="memItemLeft" align="right" valign="top"><a id="a71970b5ae94ac81e620167cdae053438" name="a71970b5ae94ac81e620167cdae053438"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><b>CHAR_ONE</b>&#160;&#160;&#160;49</td></tr>
+<tr class="separator:a71970b5ae94ac81e620167cdae053438"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adcc360a9f654cc0a07c1ac3bb128bfaf" id="r_adcc360a9f654cc0a07c1ac3bb128bfaf"><td class="memItemLeft" align="right" valign="top"><a id="adcc360a9f654cc0a07c1ac3bb128bfaf" name="adcc360a9f654cc0a07c1ac3bb128bfaf"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><b>CHAR_NINE</b>&#160;&#160;&#160;57</td></tr>
+<tr class="separator:adcc360a9f654cc0a07c1ac3bb128bfaf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+Funkcje</h2></td></tr>
+<tr class="memitem:a4a8dde2795d5ef486cf6ac3f4188d38d" id="r_a4a8dde2795d5ef486cf6ac3f4188d38d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4a8dde2795d5ef486cf6ac3f4188d38d">json_init</a> (<a class="el" href="structjson__t.html">json_t</a> *json)</td></tr>
+<tr class="memdesc:a4a8dde2795d5ef486cf6ac3f4188d38d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inicjalizuje strukturę bufora JSON i resetuje wewnętrzny parser JSMN.  <br /></td></tr>
+<tr class="separator:a4a8dde2795d5ef486cf6ac3f4188d38d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3df24fbff9b38ca8883de8f62b546eb5" id="r_a3df24fbff9b38ca8883de8f62b546eb5"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3df24fbff9b38ca8883de8f62b546eb5">json_clear</a> (<a class="el" href="structjson__t.html">json_t</a> *json)</td></tr>
+<tr class="memdesc:a3df24fbff9b38ca8883de8f62b546eb5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Czyści zawartość bufora JSON i przywraca jego stan początkowy.  <br /></td></tr>
+<tr class="separator:a3df24fbff9b38ca8883de8f62b546eb5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a355b77f23c3fac444dae01316ab480b5" id="r_a355b77f23c3fac444dae01316ab480b5"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a355b77f23c3fac444dae01316ab480b5">json_push_char</a> (<a class="el" href="structjson__t.html">json_t</a> *json, char c)</td></tr>
+<tr class="memdesc:a355b77f23c3fac444dae01316ab480b5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Dopisuje pojedynczy znak do bufora JSON i śledzi zamykanie obiektu.  <br /></td></tr>
+<tr class="separator:a355b77f23c3fac444dae01316ab480b5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aced079770fcb21a4ede4c14c71c6c4cb" id="r_aced079770fcb21a4ede4c14c71c6c4cb"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aced079770fcb21a4ede4c14c71c6c4cb">json_ready</a> (<a class="el" href="structjson__t.html">json_t</a> *json)</td></tr>
+<tr class="memdesc:aced079770fcb21a4ede4c14c71c6c4cb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sprawdza, czy w buforze znajduje się kompletny komunikat JSON gotowy do parsowania.  <br /></td></tr>
+<tr class="separator:aced079770fcb21a4ede4c14c71c6c4cb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5e31ee24fd62c18e458a708c29a7ee96" id="r_a5e31ee24fd62c18e458a708c29a7ee96"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5e31ee24fd62c18e458a708c29a7ee96">controller_process</a> (<a class="el" href="structcontroller__t.html">controller_t</a> *controller)</td></tr>
+<tr class="memdesc:a5e31ee24fd62c18e458a708c29a7ee96"><td class="mdescLeft">&#160;</td><td class="mdescRight">Wykonuje pojedynczy cykl przetwarzania odebranego komunikatu JSON w kontrolerze.  <br /></td></tr>
+<tr class="separator:a5e31ee24fd62c18e458a708c29a7ee96"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="var-members" name="var-members"></a>
+Zmienne</h2></td></tr>
+<tr class="memitem:a24feb06d0c1ec918f8a51daebeb44fa6" id="r_a24feb06d0c1ec918f8a51daebeb44fa6"><td class="memItemLeft" align="right" valign="top"><a id="a24feb06d0c1ec918f8a51daebeb44fa6" name="a24feb06d0c1ec918f8a51daebeb44fa6"></a>
+<a class="el" href="structjson__t.html">json_t</a>&#160;</td><td class="memItemRight" valign="bottom"><b>json</b></td></tr>
+<tr class="separator:a24feb06d0c1ec918f8a51daebeb44fa6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Opis szczegółowy</h2>
+<div class="textblock"><p>Definicje struktur i interfejsu warstwy kontrolera (buforowanie i parsowanie komunikatów JSON). </p>
+<dl class="section author"><dt>Autor</dt><dd>Paw </dd></dl>
+<dl class="section date"><dt>Data</dt><dd>28 listopada 2026 </dd></dl>
+</div><h2 class="groupheader">Dokumentacja funkcji</h2>
+<a id="a5e31ee24fd62c18e458a708c29a7ee96" name="a5e31ee24fd62c18e458a708c29a7ee96"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5e31ee24fd62c18e458a708c29a7ee96">&#9670;&#160;</a></span>controller_process()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void controller_process </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structcontroller__t.html">controller_t</a> *</td>          <td class="paramname"><span class="paramname"><em>controller</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Wykonuje pojedynczy cykl przetwarzania odebranego komunikatu JSON w kontrolerze. </p>
+<p>Zeruje pola robocze kontrolera (<code>new_port</code>, <code>power</code>), parsuje bufor JSON, zleca aktualizację pinu w warstwie modelu (<a class="el" href="model_8c.html#a564c24e861c9e32cad0767fd337b68eb">model_update_pin</a>), a następnie czyści bufor JSON (<a class="el" href="controller_8c.html#a3df24fbff9b38ca8883de8f62b546eb5">json_clear</a>).</p>
+<dl class="params"><dt>Parametry</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">controller</td><td>Wskaźnik na strukturę <a class="el" href="structcontroller__t.html">controller_t</a>. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a3df24fbff9b38ca8883de8f62b546eb5" name="a3df24fbff9b38ca8883de8f62b546eb5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3df24fbff9b38ca8883de8f62b546eb5">&#9670;&#160;</a></span>json_clear()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int json_clear </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structjson__t.html">json_t</a> *</td>          <td class="paramname"><span class="paramname"><em>json</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Czyści zawartość bufora JSON i przywraca jego stan początkowy. </p>
+<p>Działanie funkcji polega na ponownym wywołaniu <a class="el" href="controller_8c.html#a4a8dde2795d5ef486cf6ac3f4188d38d">json_init</a>.</p>
+<dl class="params"><dt>Parametry</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">json</td><td>Wskaźnik na strukturę <a class="el" href="structjson__t.html">json_t</a> do wyczyszczenia. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Zwraca</dt><dd>Zawsze zwraca 0. </dd></dl>
+
+</div>
+</div>
+<a id="a4a8dde2795d5ef486cf6ac3f4188d38d" name="a4a8dde2795d5ef486cf6ac3f4188d38d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4a8dde2795d5ef486cf6ac3f4188d38d">&#9670;&#160;</a></span>json_init()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void json_init </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structjson__t.html">json_t</a> *</td>          <td class="paramname"><span class="paramname"><em>json</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Inicjalizuje strukturę bufora JSON i resetuje wewnętrzny parser JSMN. </p>
+<p>Zeruje całą zawartość struktury <code>json</code>, wywołuje <code>jsmn_init</code> oraz ustawia wskaźnik <code>end_ptr</code> na początek tablicy <code>str</code>.</p>
+<dl class="params"><dt>Parametry</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">json</td><td>Wskaźnik na inicjalizowaną strukturę <a class="el" href="structjson__t.html">json_t</a>. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a355b77f23c3fac444dae01316ab480b5" name="a355b77f23c3fac444dae01316ab480b5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a355b77f23c3fac444dae01316ab480b5">&#9670;&#160;</a></span>json_push_char()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int json_push_char </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structjson__t.html">json_t</a> *</td>          <td class="paramname"><span class="paramname"><em>json</em>, </span></td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char</td>          <td class="paramname"><span class="paramname"><em>c</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Dopisuje pojedynczy znak do bufora JSON i śledzi zamykanie obiektu. </p>
+<p>Znak zostaje dopisany na koniec bufora wraz ze znakiem kończącym &lsquo;&rsquo;\0'&lsquo;. Znak &rsquo;{' zwiększa licznik zagnieżdżenia i ustawia flagę <code>has_body</code>, natomiast '}' zmniejsza licznik. Po przekroczeniu rozmiaru <code>JSON_SIZE</code> wysyłany jest komunikat błędu przez USART, a bufor zostaje wyczyszczony.</p>
+<dl class="params"><dt>Parametry</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">json</td><td>Wskaźnik na strukturę <a class="el" href="structjson__t.html">json_t</a>. </td></tr>
+    <tr><td class="paramname">c</td><td>Odebrany znak do dopisania. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Zwraca</dt><dd>0 w przypadku powodzenia, 1 w przypadku przepełnienia bufora. </dd></dl>
+
+</div>
+</div>
+<a id="aced079770fcb21a4ede4c14c71c6c4cb" name="aced079770fcb21a4ede4c14c71c6c4cb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aced079770fcb21a4ede4c14c71c6c4cb">&#9670;&#160;</a></span>json_ready()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int json_ready </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structjson__t.html">json_t</a> *</td>          <td class="paramname"><span class="paramname"><em>json</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Sprawdza, czy w buforze znajduje się kompletny komunikat JSON gotowy do parsowania. </p>
+<p>Komunikat uznawany jest za gotowy, gdy odebrano przynajmniej jeden znak '{' (<code>has_body</code> == 1) i wszystkie otwarte nawiasy klamrowe zostały zamknięte (<code>counter</code> == 0).</p>
+<dl class="params"><dt>Parametry</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">json</td><td>Wskaźnik na strukturę <a class="el" href="structjson__t.html">json_t</a>. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Zwraca</dt><dd>1 jeśli komunikat jest kompletny i gotowy do przetworzenia, 0 w przeciwnym razie. </dd></dl>
+
+</div>
+</div>
+</div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Wygenerowano przez&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.10.0
+</small></address>
+</body>
+</html>

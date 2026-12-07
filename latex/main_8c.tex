@@ -1,0 +1,218 @@
+\doxysection{Dokumentacja pliku main.\+c}
+\hypertarget{main_8c}{}\label{main_8c}\index{main.c@{main.c}}
+
+
+Punkt wejścia aplikacji\+: obsługa bufora kołowego RX, przerwań USART/\+Timer1 oraz pętli głównej.  
+
+
+{\ttfamily \#include $<$xc.\+h$>$}\newline
+{\ttfamily \#include $<$avr/interrupt.\+h$>$}\newline
+{\ttfamily \#include $<$avr/io.\+h$>$}\newline
+{\ttfamily \#include $<$stdbool.\+h$>$}\newline
+{\ttfamily \#include "{}controller.\+h"{}}\newline
+{\ttfamily \#include "{}model.\+h"{}}\newline
+{\ttfamily \#include "{}view.\+h"{}}\newline
+\doxysubsubsection*{Struktury danych}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structcirc__buff__t}{circ\+\_\+buff\+\_\+t}}
+\begin{DoxyCompactList}\small\item\em Struktura bufora kołowego (circular buffer) dla danych odbieranych szeregowo. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Definicje}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{main_8c_ab946e2e7f7679350627acfded8e2658b}\label{main_8c_ab946e2e7f7679350627acfded8e2658b} 
+\#define {\bfseries TEST}
+\item 
+\Hypertarget{main_8c_a43bafb28b29491ec7f871319b5a3b2f8}\label{main_8c_a43bafb28b29491ec7f871319b5a3b2f8} 
+\#define {\bfseries F\+\_\+\+CPU}~3686400\+UL
+\item 
+\Hypertarget{main_8c_a6a53a6c94a70cc286e300a0ea8f46ba4}\label{main_8c_a6a53a6c94a70cc286e300a0ea8f46ba4} 
+\#define {\bfseries USART\+\_\+\+BAUDRATE}~9600
+\item 
+\Hypertarget{main_8c_aa6b92cd101806fab27f766552beac344}\label{main_8c_aa6b92cd101806fab27f766552beac344} 
+\#define {\bfseries BAUD\+\_\+\+PRESCALE}~(((F\+\_\+\+CPU / (USART\+\_\+\+BAUDRATE \texorpdfstring{$\ast$}{*} 16UL))) -\/ 1)
+\item 
+\Hypertarget{main_8c_a87e97c2eb4e6eca4b3e939d25ae0ce3f}\label{main_8c_a87e97c2eb4e6eca4b3e939d25ae0ce3f} 
+\#define {\bfseries END\+\_\+\+CHARACTER}~13
+\item 
+\Hypertarget{main_8c_a40ad70cc6e2125af9340a4bc26a83764}\label{main_8c_a40ad70cc6e2125af9340a4bc26a83764} 
+\#define {\bfseries MAX\+\_\+\+PORTS}~8
+\item 
+\Hypertarget{main_8c_a5202c5995115630d9447284c3a886bef}\label{main_8c_a5202c5995115630d9447284c3a886bef} 
+\#define {\bfseries PULLUP\+\_\+\+MODE}~0
+\item 
+\Hypertarget{main_8c_a3d37ea04767d57788ff0577e89a88d1d}\label{main_8c_a3d37ea04767d57788ff0577e89a88d1d} 
+\#define {\bfseries RX\+\_\+\+BUFFER\+\_\+\+READY}~0
+\item 
+\Hypertarget{main_8c_a16b586b3ca74689f5bc849fb6e78d435}\label{main_8c_a16b586b3ca74689f5bc849fb6e78d435} 
+\#define {\bfseries RX\+\_\+\+BUFFER\+\_\+\+OVERFLOW\+\_\+\+FLAG}~1
+\item 
+\Hypertarget{main_8c_aa796045363800e70aa9f638931393327}\label{main_8c_aa796045363800e70aa9f638931393327} 
+\#define {\bfseries RX\+\_\+\+BYTE\+\_\+\+SIZE}~8
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Funkcje}
+\begin{DoxyCompactItemize}
+\item 
+short \mbox{\hyperlink{main_8c_a10275cccaf77239e657cab72b4f200b9}{circ\+\_\+buff\+\_\+push}} (\mbox{\hyperlink{structcirc__buff__t}{circ\+\_\+buff\+\_\+t}} \texorpdfstring{$\ast$}{*}c, char data)
+\begin{DoxyCompactList}\small\item\em Wstawia pojedynczy bajt danych na koniec bufora kołowego. \end{DoxyCompactList}\item 
+short \mbox{\hyperlink{main_8c_ab01432f2b7c83f5bbda483ea2a1891b8}{circ\+\_\+buff\+\_\+pop}} (\mbox{\hyperlink{structcirc__buff__t}{circ\+\_\+buff\+\_\+t}} \texorpdfstring{$\ast$}{*}c, char \texorpdfstring{$\ast$}{*}data)
+\begin{DoxyCompactList}\small\item\em Pobiera najstarszy bajt danych z początku bufora kołowego. \end{DoxyCompactList}\item 
+\Hypertarget{main_8c_a78ab77b57cf2e00089f0a3a22508524c}\label{main_8c_a78ab77b57cf2e00089f0a3a22508524c} 
+void {\bfseries clock\+\_\+init} (void)
+\begin{DoxyCompactList}\small\item\em Funkcja pomocnicza inicjalizacji zegara (obecnie zaślepka z instrukcją {\ttfamily NOP}). \end{DoxyCompactList}\item 
+\Hypertarget{main_8c_a2cd7ab4f85af266e256ffffef8296819}\label{main_8c_a2cd7ab4f85af266e256ffffef8296819} 
+void {\bfseries transmit\+\_\+char} (char data)
+\item 
+\Hypertarget{main_8c_a5b6ac96bda9f8be7e3f44e3a1916b2fa}\label{main_8c_a5b6ac96bda9f8be7e3f44e3a1916b2fa} 
+void {\bfseries transmit\+\_\+cstr} (char \texorpdfstring{$\ast$}{*}str)
+\item 
+int \mbox{\hyperlink{main_8c_a7c8565e082e83677b97976ddcf90da9e}{has\+Next}} (\mbox{\hyperlink{structcirc__buff__t}{circ\+\_\+buff\+\_\+t}} \texorpdfstring{$\ast$}{*}c)
+\begin{DoxyCompactList}\small\item\em Sprawdza, czy w buforze kołowym znajdują się nieodczytane dane. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{main_8c_a3af5e37973b3977654366f911f8332cc}{serial\+\_\+init}} (unsigned short ubrr)
+\begin{DoxyCompactList}\small\item\em Inicjalizuje interfejs komunikacji szeregowej USART mikrokontrolera AVR. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{main_8c_ab16889ae984b9b798989a0d239283cac}{ISR}} (TIMER1\+\_\+\+OVF\+\_\+vect)
+\begin{DoxyCompactList}\small\item\em Procedura obsługi przerwania przepełnienia licznika Timer1. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{main_8c_a68f52df99eb21e6ef4cf3dbcf0527f97}{ISR}} (USART\+\_\+\+RXC\+\_\+vect)
+\begin{DoxyCompactList}\small\item\em Procedura obsługi przerwania zakończenia odbioru bajtu przez USART. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{main_8c_ae66f6b31b5ad750f1fe042a706a4e3d4}{main}} ()
+\begin{DoxyCompactList}\small\item\em Główna funkcja programu. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Zmienne}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{main_8c_a65921b00a56d8a898b105f4aaba63458}\label{main_8c_a65921b00a56d8a898b105f4aaba63458} 
+volatile char {\bfseries events} = 0
+\item 
+\Hypertarget{main_8c_adec3664a1caade2691b3ff33f723ab6d}\label{main_8c_adec3664a1caade2691b3ff33f723ab6d} 
+volatile char {\bfseries buffer\+\_\+array} \mbox{[}RX\+\_\+\+BYTE\+\_\+\+SIZE\mbox{]}
+\item 
+\Hypertarget{main_8c_a9ceb53b8707493a526c7773864f2d5e8}\label{main_8c_a9ceb53b8707493a526c7773864f2d5e8} 
+\mbox{\hyperlink{structcirc__buff__t}{circ\+\_\+buff\+\_\+t}} {\bfseries rx\+\_\+buffer} = \{buffer\+\_\+array,0,0,RX\+\_\+\+BYTE\+\_\+\+SIZE\}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Opis szczegółowy}
+Punkt wejścia aplikacji\+: obsługa bufora kołowego RX, przerwań USART/\+Timer1 oraz pętli głównej. 
+
+\begin{DoxyAuthor}{Autor}
+Paw 
+\end{DoxyAuthor}
+\begin{DoxyDate}{Data}
+21 października 2026 
+\end{DoxyDate}
+
+
+\doxysubsection{Dokumentacja funkcji}
+\Hypertarget{main_8c_ab01432f2b7c83f5bbda483ea2a1891b8}\label{main_8c_ab01432f2b7c83f5bbda483ea2a1891b8} 
+\index{main.c@{main.c}!circ\_buff\_pop@{circ\_buff\_pop}}
+\index{circ\_buff\_pop@{circ\_buff\_pop}!main.c@{main.c}}
+\doxysubsubsection{\texorpdfstring{circ\_buff\_pop()}{circ\_buff\_pop()}}
+{\footnotesize\ttfamily short circ\+\_\+buff\+\_\+pop (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structcirc__buff__t}{circ\+\_\+buff\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{c,  }\item[{char \texorpdfstring{$\ast$}{*}}]{data }\end{DoxyParamCaption})}
+
+
+
+Pobiera najstarszy bajt danych z początku bufora kołowego. 
+
+Operacja jest chroniona sekcją krytyczną ({\ttfamily cli()/{\ttfamily sei()})} przed równoczesnym dostępem ze strony przerwania USART.
+
+
+\begin{DoxyParams}[1]{Parametry}
+ & {\em c} & Wskaźnik na strukturę bufora kołowego \doxylink{structcirc__buff__t}{circ\+\_\+buff\+\_\+t}. \\
+\hline
+\mbox{\texttt{ out}}  & {\em data} & Wskaźnik na zmienną, do której zostanie zapisany odczytany bajt. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Zwraca}
+0 w przypadku powodzenia, -\/1 gdy bufor jest pusty. 
+\end{DoxyReturn}
+\Hypertarget{main_8c_a10275cccaf77239e657cab72b4f200b9}\label{main_8c_a10275cccaf77239e657cab72b4f200b9} 
+\index{main.c@{main.c}!circ\_buff\_push@{circ\_buff\_push}}
+\index{circ\_buff\_push@{circ\_buff\_push}!main.c@{main.c}}
+\doxysubsubsection{\texorpdfstring{circ\_buff\_push()}{circ\_buff\_push()}}
+{\footnotesize\ttfamily short circ\+\_\+buff\+\_\+push (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structcirc__buff__t}{circ\+\_\+buff\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{c,  }\item[{char}]{data }\end{DoxyParamCaption})}
+
+
+
+Wstawia pojedynczy bajt danych na koniec bufora kołowego. 
+
+Operacja jest wykonywana w sekcji krytycznej (tymczasowe wyłączenie przerwań przez {\ttfamily cli()/{\ttfamily sei()})}, aby zapobiec wyścigom z procedurą przerwania odbiorczego USART.
+
+
+\begin{DoxyParams}{Parametry}
+{\em c} & Wskaźnik na strukturę bufora kołowego \doxylink{structcirc__buff__t}{circ\+\_\+buff\+\_\+t}. \\
+\hline
+{\em data} & Bajt (znak) przeznaczony do zapisania w buforze. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Zwraca}
+0 w przypadku powodzenia, -\/1 gdy bufor jest przepełniony. 
+\end{DoxyReturn}
+\Hypertarget{main_8c_a7c8565e082e83677b97976ddcf90da9e}\label{main_8c_a7c8565e082e83677b97976ddcf90da9e} 
+\index{main.c@{main.c}!hasNext@{hasNext}}
+\index{hasNext@{hasNext}!main.c@{main.c}}
+\doxysubsubsection{\texorpdfstring{hasNext()}{hasNext()}}
+{\footnotesize\ttfamily int has\+Next (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structcirc__buff__t}{circ\+\_\+buff\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{c }\end{DoxyParamCaption})}
+
+
+
+Sprawdza, czy w buforze kołowym znajdują się nieodczytane dane. 
+
+
+\begin{DoxyParams}{Parametry}
+{\em c} & Wskaźnik na strukturę bufora kołowego \doxylink{structcirc__buff__t}{circ\+\_\+buff\+\_\+t}. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Zwraca}
+1 jeśli bufor zawiera co najmniej jeden bajt ({\ttfamily head} != tail), 0 gdy jest pusty. 
+\end{DoxyReturn}
+\Hypertarget{main_8c_ab16889ae984b9b798989a0d239283cac}\label{main_8c_ab16889ae984b9b798989a0d239283cac} 
+\index{main.c@{main.c}!ISR@{ISR}}
+\index{ISR@{ISR}!main.c@{main.c}}
+\doxysubsubsection{\texorpdfstring{ISR()}{ISR()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily ISR (\begin{DoxyParamCaption}\item[{TIMER1\+\_\+\+OVF\+\_\+vect}]{ }\end{DoxyParamCaption})}
+
+
+
+Procedura obsługi przerwania przepełnienia licznika Timer1. 
+
+Obecnie pełni funkcję testową, wysyłając znak \textquotesingle{}\texorpdfstring{$\ast$}{*}\textquotesingle{} przez interfejs USART. \Hypertarget{main_8c_a68f52df99eb21e6ef4cf3dbcf0527f97}\label{main_8c_a68f52df99eb21e6ef4cf3dbcf0527f97} 
+\index{main.c@{main.c}!ISR@{ISR}}
+\index{ISR@{ISR}!main.c@{main.c}}
+\doxysubsubsection{\texorpdfstring{ISR()}{ISR()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily ISR (\begin{DoxyParamCaption}\item[{USART\+\_\+\+RXC\+\_\+vect}]{ }\end{DoxyParamCaption})}
+
+
+
+Procedura obsługi przerwania zakończenia odbioru bajtu przez USART. 
+
+Odczytuje odebrany znak z rejestru {\ttfamily UDR} i zapisuje go bezpośrednio do bufora kołowego {\ttfamily rx\+\_\+buffer}. Po odebraniu znaku terminującego `'\textbackslash{}0\textquotesingle{}\`{} ustawia flagę {\ttfamily RX\+\_\+\+BUFFER\+\_\+\+READY}, a w przypadku przepełnienia bufora ustawia flagę {\ttfamily RX\+\_\+\+BUFFER\+\_\+\+OVERFLOW\+\_\+\+FLAG} w zmiennej {\ttfamily events}. \Hypertarget{main_8c_ae66f6b31b5ad750f1fe042a706a4e3d4}\label{main_8c_ae66f6b31b5ad750f1fe042a706a4e3d4} 
+\index{main.c@{main.c}!main@{main}}
+\index{main@{main}!main.c@{main.c}}
+\doxysubsubsection{\texorpdfstring{main()}{main()}}
+{\footnotesize\ttfamily int main (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Główna funkcja programu. 
+
+Inicjalizuje interfejs szeregowy USART oraz warstwę modelu z obserwatorem \doxylink{view_8c_aa01075a22f57ed237d1f15deaeab0db5}{view\+\_\+render\+\_\+pin}, włącza globalne przerwania ({\ttfamily sei()}), a następnie w nieskończonej pętli przenosi znaki z bufora odbiorczego {\ttfamily rx\+\_\+buffer} do bufora JSON kontrolera i wywołuje \doxylink{controller_8c_a5e31ee24fd62c18e458a708c29a7ee96}{controller\+\_\+process} po skompletowaniu pełnego komunikatu JSON.
+
+\begin{DoxyReturn}{Zwraca}
+Kod zakończenia programu (0; funkcja w normalnym trybie pracy nigdy nie kończy pętli głównej). 
+\end{DoxyReturn}
+\Hypertarget{main_8c_a3af5e37973b3977654366f911f8332cc}\label{main_8c_a3af5e37973b3977654366f911f8332cc} 
+\index{main.c@{main.c}!serial\_init@{serial\_init}}
+\index{serial\_init@{serial\_init}!main.c@{main.c}}
+\doxysubsubsection{\texorpdfstring{serial\_init()}{serial\_init()}}
+{\footnotesize\ttfamily void serial\+\_\+init (\begin{DoxyParamCaption}\item[{unsigned short}]{ubrr }\end{DoxyParamCaption})}
+
+
+
+Inicjalizuje interfejs komunikacji szeregowej USART mikrokontrolera AVR. 
+
+Konfiguruje rejestr dzielnika prędkości transmisji ({\ttfamily UBRRL} na podstawie {\ttfamily BAUD\+\_\+\+PRESCALE}), uruchamia odbiornik i nadajnik ({\ttfamily RXEN}, {\ttfamily TXEN}), włącza przerwanie zakończenia odbioru ({\ttfamily RXCIE}) oraz ustawia format ramki na 8 bitów danych ({\ttfamily UCSZ0}, {\ttfamily UCSZ1}).
+
+
+\begin{DoxyParams}{Parametry}
+{\em ubrr} & Wartość dzielnika prędkości transmisji UBRR (obecnie w ciele funkcji używane jest makro {\ttfamily BAUD\+\_\+\+PRESCALE}). \\
+\hline
+\end{DoxyParams}

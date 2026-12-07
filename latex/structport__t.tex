@@ -1,0 +1,57 @@
+\doxysection{Dokumentacja struktury port\+\_\+t}
+\hypertarget{structport__t}{}\label{structport__t}\index{port\_t@{port\_t}}
+
+
+Struktura reprezentująca konfigurację oraz stan pojedynczego pinu I/O.  
+
+
+
+
+{\ttfamily \#include $<$model.\+h$>$}
+
+\doxysubsubsection*{Pola danych}
+\begin{DoxyCompactItemize}
+\item 
+char \mbox{\hyperlink{structport__t_a059579c1841b1f10b9d36c0883b973e8}{port}}
+\item 
+char \mbox{\hyperlink{structport__t_adba688c0c79c7ffd797babb2cc728135}{position}}
+\item 
+char \mbox{\hyperlink{structport__t_aee0cc8b6462cba86f4183acbdd17190e}{dir}}
+\item 
+char \mbox{\hyperlink{structport__t_aed6abe15c508c37ebaedb4c666296950}{val}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Opis szczegółowy}
+Struktura reprezentująca konfigurację oraz stan pojedynczego pinu I/O. 
+
+\doxysubsection{Dokumentacja pól}
+\Hypertarget{structport__t_aee0cc8b6462cba86f4183acbdd17190e}\label{structport__t_aee0cc8b6462cba86f4183acbdd17190e} 
+\index{port\_t@{port\_t}!dir@{dir}}
+\index{dir@{dir}!port\_t@{port\_t}}
+\doxysubsubsection{\texorpdfstring{dir}{dir}}
+{\footnotesize\ttfamily char port\+\_\+t\+::dir}
+
+Kierunek pracy pinu (0 – wejście, wartość różna od zera – wyjście). \Hypertarget{structport__t_a059579c1841b1f10b9d36c0883b973e8}\label{structport__t_a059579c1841b1f10b9d36c0883b973e8} 
+\index{port\_t@{port\_t}!port@{port}}
+\index{port@{port}!port\_t@{port\_t}}
+\doxysubsubsection{\texorpdfstring{port}{port}}
+{\footnotesize\ttfamily char port\+\_\+t\+::port}
+
+Nazwa portu mikrokontrolera (znak od \textquotesingle{}A\textquotesingle{} do \textquotesingle{}D\textquotesingle{}). \Hypertarget{structport__t_adba688c0c79c7ffd797babb2cc728135}\label{structport__t_adba688c0c79c7ffd797babb2cc728135} 
+\index{port\_t@{port\_t}!position@{position}}
+\index{position@{position}!port\_t@{port\_t}}
+\doxysubsubsection{\texorpdfstring{position}{position}}
+{\footnotesize\ttfamily char port\+\_\+t\+::position}
+
+Numer pinu w obrębie portu (wartość od 0 do 7). \Hypertarget{structport__t_aed6abe15c508c37ebaedb4c666296950}\label{structport__t_aed6abe15c508c37ebaedb4c666296950} 
+\index{port\_t@{port\_t}!val@{val}}
+\index{val@{val}!port\_t@{port\_t}}
+\doxysubsubsection{\texorpdfstring{val}{val}}
+{\footnotesize\ttfamily char port\+\_\+t\+::val}
+
+Stan logiczny pinu (0 – stan niski, 1 – stan wysoki). 
+
+Dokumentacja dla tej struktury została wygenerowana z pliku\+:\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{model_8h}{model.\+h}}\end{DoxyCompactItemize}

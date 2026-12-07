@@ -1,0 +1,6 @@
+# Required for the CLI tool
+pyserial>=3.5
+
+# Required when running or expanding the localhost REST API (app/api.py)
+fastapi>=0.115
+uvicorn[standard]>=0.30

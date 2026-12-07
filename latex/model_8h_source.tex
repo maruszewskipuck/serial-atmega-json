@@ -1,0 +1,59 @@
+\doxysection{model.\+h}
+\hypertarget{model_8h_source}{}\label{model_8h_source}\mbox{\hyperlink{model_8h}{Idź do dokumentacji tego pliku.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#ifndef\ MODEL\_H}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#define\ MODEL\_H}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ <xc.h>}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ <avr/eeprom.h>}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#define\ MAX\_NAME}}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#ifdef\ \ \_\_cplusplus}}
+\DoxyCodeLine{00014\ \textcolor{keyword}{extern}\ \textcolor{stringliteral}{"{}C"{}}\ \{}
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00016\ \ }
+\DoxyCodeLine{00017\ \textcolor{comment}{//-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/PORT:\ STRUKTURA-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00018\ }
+\DoxyCodeLine{00022\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{00023\ \ \ \ \ \textcolor{keywordtype}{char}\ \mbox{\hyperlink{structport__t_a059579c1841b1f10b9d36c0883b973e8}{port}};\ \ \ \ \ }
+\DoxyCodeLine{00024\ \ \ \ \ \textcolor{keywordtype}{char}\ \mbox{\hyperlink{structport__t_adba688c0c79c7ffd797babb2cc728135}{position}};\ }
+\DoxyCodeLine{00025\ \ \ \ \ \textcolor{keywordtype}{char}\ \mbox{\hyperlink{structport__t_aee0cc8b6462cba86f4183acbdd17190e}{dir}};\ \ \ \ \ \ }
+\DoxyCodeLine{00026\ \ \ \ \ \textcolor{keywordtype}{char}\ \mbox{\hyperlink{structport__t_aed6abe15c508c37ebaedb4c666296950}{val}};\ \ \ \ \ \ }
+\DoxyCodeLine{00027\ \}\mbox{\hyperlink{structport__t}{port\_t}};}
+\DoxyCodeLine{00028\ \textcolor{comment}{//-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/PORT:\ DEKLARACJE\ FUNKCJI-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00029\ }
+\DoxyCodeLine{00030\ \textcolor{comment}{//-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/MODEL:\ STRUKTURA-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00031\ \textcolor{comment}{//Z\ racji,\ ze\ c\ nie\ jest\ obiektowe,\ to\ do\ separacji\ rol\ wystarcza\ jedynie\ osobne}}
+\DoxyCodeLine{00032\ \textcolor{comment}{//pliki\ i\ callbacki,\ potrzebne\ wtedy,\ gdy\ wymagana\ funkcjonalnosc\ lezy}}
+\DoxyCodeLine{00033\ \textcolor{comment}{//poza\ odpowiedzialnoscia\ modelu.\ Dzieki\ temu\ bedzie\ mozna\ latwo}}
+\DoxyCodeLine{00034\ \textcolor{comment}{//stworzyc\ klienta\ po\ drugiej\ stronie\ komunikacji\ szeregowej,\ wykorzystujac}}
+\DoxyCodeLine{00035\ \textcolor{comment}{//generalnie\ ten\ sam\ controller\ i\ model,\ nawet\ main\ moze\ byc\ podobny,}}
+\DoxyCodeLine{00036\ \textcolor{comment}{//tylko\ view\ bedzie\ wymagac\ przebudowy.}}
+\DoxyCodeLine{00037\ \ \ \ \ }
+\DoxyCodeLine{00038\ \textcolor{comment}{//\ Callback\ powiadamiaj?cy\ "{}view"{}\ o\ zmianie\ konkretnego\ pinu}}
+\DoxyCodeLine{00039\ \ \ \ \ }
+\DoxyCodeLine{00040\ \ \ \ }
+\DoxyCodeLine{00041\ }
+\DoxyCodeLine{00048\ \textcolor{keyword}{typedef}\ int\ (*\mbox{\hyperlink{model_8h_a2a56864d53558ef3d8e948ab2126d95a}{model\_observer\_t}})(\mbox{\hyperlink{structport__t}{port\_t}}\ *changed\_pin);\textcolor{comment}{//ukrycie\ tego\ ze\ to\ }}
+\DoxyCodeLine{00049\ \textcolor{comment}{//wskaznik\ do\ funkcji}}
+\DoxyCodeLine{00050\ \ \ }
+\DoxyCodeLine{00051\ \textcolor{comment}{//-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/MODEL:\ DEKLARACJE\ FUNKCJI-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ \ \ \ }}
+\DoxyCodeLine{00052\ }
+\DoxyCodeLine{00063\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{model_8h_a2d239882173d3d17ce09a408b81e6b0b}{model\_init}}(\mbox{\hyperlink{model_8h_a2a56864d53558ef3d8e948ab2126d95a}{model\_observer\_t}}\ observer);}
+\DoxyCodeLine{00064\ }
+\DoxyCodeLine{00075\ \textcolor{keywordtype}{char}\ \mbox{\hyperlink{model_8h_a564c24e861c9e32cad0767fd337b68eb}{model\_update\_pin}}(\mbox{\hyperlink{structport__t}{port\_t}}\ *new\_cfg);}
+\DoxyCodeLine{00076\ }
+\DoxyCodeLine{00085\ \textcolor{keywordtype}{char}\ \mbox{\hyperlink{model_8h_ad4024d59952b415d36ca80cc4d6aa61b}{model\_get\_pin}}(\textcolor{keywordtype}{char}\ port,\ \textcolor{keywordtype}{char}\ pos,\ \mbox{\hyperlink{structport__t}{port\_t}}\ *out\_cfg);}
+\DoxyCodeLine{00086\ }
+\DoxyCodeLine{00093\ \textcolor{keywordtype}{char}\ \mbox{\hyperlink{model_8h_a427deed5ede487501003cdef8e4c5cee}{model\_update\_and\_persist\_pin}}(\mbox{\hyperlink{structport__t}{port\_t}}\ *new\_cfg);}
+\DoxyCodeLine{00094\ }
+\DoxyCodeLine{00095\ }
+\DoxyCodeLine{00096\ }
+\DoxyCodeLine{00097\ \textcolor{preprocessor}{\#ifdef\ \ \_\_cplusplus}}
+\DoxyCodeLine{00098\ \}}
+\DoxyCodeLine{00099\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00100\ }
+\DoxyCodeLine{00101\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{/*\ MODEL\_H\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00102\ }
+
+\end{DoxyCode}

@@ -1,0 +1,172 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pl">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.10.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>My Project: Plik źródłowy controller.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">My Project
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Wygenerowano przez Doxygen 1.10.0 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Szukaj');
+  $(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() { codefold.init(0); });
+/* @license-end */
+</script>
+</div><!-- top -->
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Wczytywanie...</div>
+<div class="SRStatus" id="Searching">Szukanie...</div>
+<div class="SRStatus" id="NoMatches">Brak dopasowań</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">controller.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="controller_8h.html">Idź do dokumentacji tego pliku.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span> </div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#ifndef CONTROLLER_H</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#define CONTROLLER_H</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#define JSMN_HEADER</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &quot;jsmn.h&quot;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#undef JSMN_HEADER</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &lt;string.h&gt;</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#include &lt;avr/io.h&gt;</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#include &lt;stdlib.h&gt;</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="preprocessor">#include &quot;<a class="code" href="model_8h.html">model.h</a>&quot;</span></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="preprocessor">#include &quot;<a class="code" href="view_8h.html">view.h</a>&quot;</span></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="preprocessor">#define JSON_SIZE 128</span></div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="preprocessor">#define JSON_TOO_LONG 2</span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="preprocessor">#define CHAR_ZERO 48</span></div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="preprocessor">#define CHAR_ONE 49</span></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="preprocessor">#define CHAR_NINE 57 </span></div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span> </div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span> </div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span> </div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span><span class="preprocessor">#ifdef  __cplusplus</span></div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span><span class="keyword">extern</span> <span class="stringliteral">&quot;C&quot;</span> {</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span><span class="comment">//------------------------------JSON: STRUKTURA---------------------------------</span></div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>    </div>
+<div class="foldopen" id="foldopen00035" data-start="{" data-end="};">
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno"><a class="line" href="structjson__t.html">   35</a></span><span class="keyword">typedef</span> <span class="keyword">struct </span>{</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno"><a class="line" href="structjson__t.html#aadbc3bf0a0fe979b109c0cdb7fb502d5">   36</a></span>    <span class="keywordtype">char</span> str [JSON_SIZE]; </div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno"><a class="line" href="structjson__t.html#a0ccaebb8b504636042cd282de0f5e44f">   37</a></span>    <span class="keywordtype">char</span> * <a class="code hl_variable" href="structjson__t.html#a0ccaebb8b504636042cd282de0f5e44f">end_ptr</a>;       </div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno"><a class="line" href="structjson__t.html#a1dd0815fb1bf3575a4571e1d727d5977">   38</a></span>    <span class="keywordtype">char</span> <a class="code hl_variable" href="structjson__t.html#a1dd0815fb1bf3575a4571e1d727d5977">counter</a>;         </div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno"><a class="line" href="structjson__t.html#a64049d22eba8ad8002ccc40f43533160">   39</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="structjson__t.html#a64049d22eba8ad8002ccc40f43533160">i</a>;                </div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno"><a class="line" href="structjson__t.html#a2e1c33178c209f5c4f8a53358bf4fc2c">   40</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="structjson__t.html#a2e1c33178c209f5c4f8a53358bf4fc2c">r</a>;                </div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno"><a class="line" href="structjson__t.html#a84a2d485ba80d9c04ef76294aee2f197">   41</a></span>    <span class="keywordtype">char</span> <a class="code hl_variable" href="structjson__t.html#a84a2d485ba80d9c04ef76294aee2f197">has_body</a>;        </div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno"><a class="line" href="structjson__t.html#a3d04ad21a4f95422fc54b2beca71f4d8">   42</a></span>    jsmn_parser <a class="code hl_variable" href="structjson__t.html#a3d04ad21a4f95422fc54b2beca71f4d8">p</a>;        </div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno"><a class="line" href="structjson__t.html#af25acd02a85fb454f42fe16d7e35e989">   43</a></span>    jsmntok_t t[32];      </div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>}<a class="code hl_struct" href="structjson__t.html">json_t</a>;</div>
+</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span> </div>
+<div class="foldopen" id="foldopen00049" data-start="{" data-end="};">
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno"><a class="line" href="structcontroller__t.html">   49</a></span><span class="keyword">typedef</span> <span class="keyword">struct</span>{</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno"><a class="line" href="structcontroller__t.html#ae246fe2b68cd5a1e143d81e626cc3009">   50</a></span>    <a class="code hl_struct" href="structjson__t.html">json_t</a> <a class="code hl_variable" href="structcontroller__t.html#ae246fe2b68cd5a1e143d81e626cc3009">json</a>;     </div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno"><a class="line" href="structcontroller__t.html#ad74c68dbaf5d95cee976bd84bd5cf1ef">   51</a></span>    <a class="code hl_struct" href="structport__t.html">port_t</a> <a class="code hl_variable" href="structcontroller__t.html#ad74c68dbaf5d95cee976bd84bd5cf1ef">new_port</a>; </div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno"><a class="line" href="structcontroller__t.html#a70a2c1fef4fbe66c1f6802e8ea12fd32">   52</a></span>    <span class="keywordtype">wchar_t</span> <a class="code hl_variable" href="structcontroller__t.html#a70a2c1fef4fbe66c1f6802e8ea12fd32">power</a>;   </div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>}<a class="code hl_struct" href="structcontroller__t.html">controller_t</a>;</div>
+</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span> </div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span><span class="keywordtype">void</span> <a class="code hl_function" href="controller_8h.html#a4a8dde2795d5ef486cf6ac3f4188d38d">json_init</a>(<a class="code hl_struct" href="structjson__t.html">json_t</a> * json);</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span> </div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span><span class="keywordtype">int</span> <a class="code hl_function" href="controller_8h.html#a3df24fbff9b38ca8883de8f62b546eb5">json_clear</a>(<a class="code hl_struct" href="structjson__t.html">json_t</a> * json);</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span> </div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span><span class="keywordtype">int</span> <a class="code hl_function" href="controller_8h.html#a355b77f23c3fac444dae01316ab480b5">json_push_char</a>(<a class="code hl_struct" href="structjson__t.html">json_t</a> * json,<span class="keywordtype">char</span> c);</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span> </div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span><span class="keywordtype">int</span> <a class="code hl_function" href="controller_8h.html#aced079770fcb21a4ede4c14c71c6c4cb">json_ready</a>(<a class="code hl_struct" href="structjson__t.html">json_t</a> * json);</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span> </div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span><span class="keywordtype">void</span> <a class="code hl_function" href="controller_8h.html#a5e31ee24fd62c18e458a708c29a7ee96">controller_process</a>(<a class="code hl_struct" href="structcontroller__t.html">controller_t</a> * controller );</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span> </div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span> </div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span><a class="code hl_struct" href="structjson__t.html">json_t</a> json;<span class="comment">//taki niby singleton</span></div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span> </div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span> </div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span><span class="preprocessor">#ifdef  __cplusplus</span></div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>}</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span> </div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span><span class="preprocessor">#endif  </span><span class="comment">/* CONTROLLER_H */</span><span class="preprocessor"></span></div>
+<div class="ttc" id="acontroller_8h_html_a355b77f23c3fac444dae01316ab480b5"><div class="ttname"><a href="controller_8h.html#a355b77f23c3fac444dae01316ab480b5">json_push_char</a></div><div class="ttdeci">int json_push_char(json_t *json, char c)</div><div class="ttdoc">Dopisuje pojedynczy znak do bufora JSON i śledzi zamykanie obiektu.</div><div class="ttdef"><b>Definition</b> controller.c:44</div></div>
+<div class="ttc" id="acontroller_8h_html_a3df24fbff9b38ca8883de8f62b546eb5"><div class="ttname"><a href="controller_8h.html#a3df24fbff9b38ca8883de8f62b546eb5">json_clear</a></div><div class="ttdeci">int json_clear(json_t *json)</div><div class="ttdoc">Czyści zawartość bufora JSON i przywraca jego stan początkowy.</div><div class="ttdef"><b>Definition</b> controller.c:81</div></div>
+<div class="ttc" id="acontroller_8h_html_a4a8dde2795d5ef486cf6ac3f4188d38d"><div class="ttname"><a href="controller_8h.html#a4a8dde2795d5ef486cf6ac3f4188d38d">json_init</a></div><div class="ttdeci">void json_init(json_t *json)</div><div class="ttdoc">Inicjalizuje strukturę bufora JSON i resetuje wewnętrzny parser JSMN.</div><div class="ttdef"><b>Definition</b> controller.c:35</div></div>
+<div class="ttc" id="acontroller_8h_html_a5e31ee24fd62c18e458a708c29a7ee96"><div class="ttname"><a href="controller_8h.html#a5e31ee24fd62c18e458a708c29a7ee96">controller_process</a></div><div class="ttdeci">void controller_process(controller_t *controller)</div><div class="ttdoc">Wykonuje pojedynczy cykl przetwarzania odebranego komunikatu JSON w kontrolerze.</div><div class="ttdef"><b>Definition</b> controller.c:199</div></div>
+<div class="ttc" id="acontroller_8h_html_aced079770fcb21a4ede4c14c71c6c4cb"><div class="ttname"><a href="controller_8h.html#aced079770fcb21a4ede4c14c71c6c4cb">json_ready</a></div><div class="ttdeci">int json_ready(json_t *json)</div><div class="ttdoc">Sprawdza, czy w buforze znajduje się kompletny komunikat JSON gotowy do parsowania.</div><div class="ttdef"><b>Definition</b> controller.c:85</div></div>
+<div class="ttc" id="amodel_8h_html"><div class="ttname"><a href="model_8h.html">model.h</a></div><div class="ttdoc">Definicje struktur oraz interfejsu publicznego warstwy modelu (zarządzanie stanem pinów i pamięcią EE...</div></div>
+<div class="ttc" id="astructcontroller__t_html"><div class="ttname"><a href="structcontroller__t.html">controller_t</a></div><div class="ttdoc">Struktura stanu kontrolera łącząca bufor JSON z tymczasowymi danymi sterującymi.</div><div class="ttdef"><b>Definition</b> controller.h:49</div></div>
+<div class="ttc" id="astructcontroller__t_html_a70a2c1fef4fbe66c1f6802e8ea12fd32"><div class="ttname"><a href="structcontroller__t.html#a70a2c1fef4fbe66c1f6802e8ea12fd32">controller_t::power</a></div><div class="ttdeci">wchar_t power</div><div class="ttdef"><b>Definition</b> controller.h:52</div></div>
+<div class="ttc" id="astructcontroller__t_html_ad74c68dbaf5d95cee976bd84bd5cf1ef"><div class="ttname"><a href="structcontroller__t.html#ad74c68dbaf5d95cee976bd84bd5cf1ef">controller_t::new_port</a></div><div class="ttdeci">port_t new_port</div><div class="ttdef"><b>Definition</b> controller.h:51</div></div>
+<div class="ttc" id="astructcontroller__t_html_ae246fe2b68cd5a1e143d81e626cc3009"><div class="ttname"><a href="structcontroller__t.html#ae246fe2b68cd5a1e143d81e626cc3009">controller_t::json</a></div><div class="ttdeci">json_t json</div><div class="ttdef"><b>Definition</b> controller.h:50</div></div>
+<div class="ttc" id="astructjson__t_html"><div class="ttname"><a href="structjson__t.html">json_t</a></div><div class="ttdoc">Struktura przechowująca bufor odbieranego komunikatu JSON oraz stan parsera JSMN.</div><div class="ttdef"><b>Definition</b> controller.h:35</div></div>
+<div class="ttc" id="astructjson__t_html_a0ccaebb8b504636042cd282de0f5e44f"><div class="ttname"><a href="structjson__t.html#a0ccaebb8b504636042cd282de0f5e44f">json_t::end_ptr</a></div><div class="ttdeci">char * end_ptr</div><div class="ttdef"><b>Definition</b> controller.h:37</div></div>
+<div class="ttc" id="astructjson__t_html_a1dd0815fb1bf3575a4571e1d727d5977"><div class="ttname"><a href="structjson__t.html#a1dd0815fb1bf3575a4571e1d727d5977">json_t::counter</a></div><div class="ttdeci">char counter</div><div class="ttdef"><b>Definition</b> controller.h:38</div></div>
+<div class="ttc" id="astructjson__t_html_a2e1c33178c209f5c4f8a53358bf4fc2c"><div class="ttname"><a href="structjson__t.html#a2e1c33178c209f5c4f8a53358bf4fc2c">json_t::r</a></div><div class="ttdeci">int r</div><div class="ttdef"><b>Definition</b> controller.h:40</div></div>
+<div class="ttc" id="astructjson__t_html_a3d04ad21a4f95422fc54b2beca71f4d8"><div class="ttname"><a href="structjson__t.html#a3d04ad21a4f95422fc54b2beca71f4d8">json_t::p</a></div><div class="ttdeci">jsmn_parser p</div><div class="ttdef"><b>Definition</b> controller.h:42</div></div>
+<div class="ttc" id="astructjson__t_html_a64049d22eba8ad8002ccc40f43533160"><div class="ttname"><a href="structjson__t.html#a64049d22eba8ad8002ccc40f43533160">json_t::i</a></div><div class="ttdeci">int i</div><div class="ttdef"><b>Definition</b> controller.h:39</div></div>
+<div class="ttc" id="astructjson__t_html_a84a2d485ba80d9c04ef76294aee2f197"><div class="ttname"><a href="structjson__t.html#a84a2d485ba80d9c04ef76294aee2f197">json_t::has_body</a></div><div class="ttdeci">char has_body</div><div class="ttdef"><b>Definition</b> controller.h:41</div></div>
+<div class="ttc" id="astructport__t_html"><div class="ttname"><a href="structport__t.html">port_t</a></div><div class="ttdoc">Struktura reprezentująca konfigurację oraz stan pojedynczego pinu I/O.</div><div class="ttdef"><b>Definition</b> model.h:22</div></div>
+<div class="ttc" id="aview_8h_html"><div class="ttname"><a href="view_8h.html">view.h</a></div><div class="ttdoc">Interfejs warstwy widoku odpowiedzialnej za transmisję USART oraz obsługę rejestrów I/O.</div></div>
+</div><!-- fragment --></div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Wygenerowano przez&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.10.0
+</small></address>
+</body>
+</html>

@@ -1,0 +1,151 @@
+\doxysection{Dokumentacja pliku controller.\+c}
+\hypertarget{controller_8c}{}\label{controller_8c}\index{controller.c@{controller.c}}
+
+
+Implementacja bufora JSON oraz logiki przetwarzania żądań w warstwie kontrolera.  
+
+
+{\ttfamily \#include "{}jsmn.\+h"{}}\newline
+{\ttfamily \#include "{}controller.\+h"{}}\newline
+\doxysubsubsection*{Struktury danych}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structjson__mapping__t}{json\+\_\+mapping\+\_\+t}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Wyliczenia}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{controller_8c_a51e6a0d2bcb8531a5e5adcd66a77aa3b}\label{controller_8c_a51e6a0d2bcb8531a5e5adcd66a77aa3b} 
+enum {\bfseries request} \{ {\bfseries CONTROLLER\+\_\+\+UPDATE\+\_\+\+PORT} = 0
+ \}
+\item 
+\Hypertarget{controller_8c_a11b0ac7d8e498ccae82b0dd1d92ae163}\label{controller_8c_a11b0ac7d8e498ccae82b0dd1d92ae163} 
+enum {\bfseries mapping} \{ {\bfseries MAPPING\+\_\+\+UNDEFINED} = 0
+, {\bfseries MAPPING\+\_\+\+STRING} = 1
+, {\bfseries MAPPING\+\_\+\+INT} = 2
+, {\bfseries MAPPING\+\_\+\+CHARACTER} = 3
+ \}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Funkcje}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{controller_8c_a4a8dde2795d5ef486cf6ac3f4188d38d}{json\+\_\+init}} (\mbox{\hyperlink{structjson__t}{json\+\_\+t}} \texorpdfstring{$\ast$}{*}json)
+\begin{DoxyCompactList}\small\item\em Inicjalizuje strukturę bufora JSON i resetuje wewnętrzny parser JSMN. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{controller_8c_a355b77f23c3fac444dae01316ab480b5}{json\+\_\+push\+\_\+char}} (\mbox{\hyperlink{structjson__t}{json\+\_\+t}} \texorpdfstring{$\ast$}{*}json, char c)
+\begin{DoxyCompactList}\small\item\em Dopisuje pojedynczy znak do bufora JSON i śledzi zamykanie obiektu. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{controller_8c_a3df24fbff9b38ca8883de8f62b546eb5}{json\+\_\+clear}} (\mbox{\hyperlink{structjson__t}{json\+\_\+t}} \texorpdfstring{$\ast$}{*}json)
+\begin{DoxyCompactList}\small\item\em Czyści zawartość bufora JSON i przywraca jego stan początkowy. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{controller_8c_aced079770fcb21a4ede4c14c71c6c4cb}{json\+\_\+ready}} (\mbox{\hyperlink{structjson__t}{json\+\_\+t}} \texorpdfstring{$\ast$}{*}json)
+\begin{DoxyCompactList}\small\item\em Sprawdza, czy w buforze znajduje się kompletny komunikat JSON gotowy do parsowania. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{controller_8c_a5e31ee24fd62c18e458a708c29a7ee96}{controller\+\_\+process}} (\mbox{\hyperlink{structcontroller__t}{controller\+\_\+t}} \texorpdfstring{$\ast$}{*}controller)
+\begin{DoxyCompactList}\small\item\em Wykonuje pojedynczy cykl przetwarzania odebranego komunikatu JSON w kontrolerze. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Zmienne}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{controller_8c_a0ccf8ea41f95e1962c1eb5f186b3e66f}\label{controller_8c_a0ccf8ea41f95e1962c1eb5f186b3e66f} 
+\mbox{\hyperlink{structcontroller__t}{controller\+\_\+t}} {\bfseries controller} =\{\}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Opis szczegółowy}
+Implementacja bufora JSON oraz logiki przetwarzania żądań w warstwie kontrolera. 
+
+
+
+\doxysubsection{Dokumentacja funkcji}
+\Hypertarget{controller_8c_a5e31ee24fd62c18e458a708c29a7ee96}\label{controller_8c_a5e31ee24fd62c18e458a708c29a7ee96} 
+\index{controller.c@{controller.c}!controller\_process@{controller\_process}}
+\index{controller\_process@{controller\_process}!controller.c@{controller.c}}
+\doxysubsubsection{\texorpdfstring{controller\_process()}{controller\_process()}}
+{\footnotesize\ttfamily void controller\+\_\+process (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structcontroller__t}{controller\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{controller }\end{DoxyParamCaption})}
+
+
+
+Wykonuje pojedynczy cykl przetwarzania odebranego komunikatu JSON w kontrolerze. 
+
+Zeruje pola robocze kontrolera ({\ttfamily new\+\_\+port}, {\ttfamily power}), parsuje bufor JSON, zleca aktualizację pinu w warstwie modelu (\doxylink{model_8c_a564c24e861c9e32cad0767fd337b68eb}{model\+\_\+update\+\_\+pin}), a następnie czyści bufor JSON (\doxylink{controller_8c_a3df24fbff9b38ca8883de8f62b546eb5}{json\+\_\+clear}).
+
+
+\begin{DoxyParams}{Parametry}
+{\em controller} & Wskaźnik na strukturę \doxylink{structcontroller__t}{controller\+\_\+t}. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{controller_8c_a3df24fbff9b38ca8883de8f62b546eb5}\label{controller_8c_a3df24fbff9b38ca8883de8f62b546eb5} 
+\index{controller.c@{controller.c}!json\_clear@{json\_clear}}
+\index{json\_clear@{json\_clear}!controller.c@{controller.c}}
+\doxysubsubsection{\texorpdfstring{json\_clear()}{json\_clear()}}
+{\footnotesize\ttfamily int json\+\_\+clear (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structjson__t}{json\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{json }\end{DoxyParamCaption})}
+
+
+
+Czyści zawartość bufora JSON i przywraca jego stan początkowy. 
+
+Działanie funkcji polega na ponownym wywołaniu \doxylink{controller_8c_a4a8dde2795d5ef486cf6ac3f4188d38d}{json\+\_\+init}.
+
+
+\begin{DoxyParams}{Parametry}
+{\em json} & Wskaźnik na strukturę \doxylink{structjson__t}{json\+\_\+t} do wyczyszczenia. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Zwraca}
+Zawsze zwraca 0. 
+\end{DoxyReturn}
+\Hypertarget{controller_8c_a4a8dde2795d5ef486cf6ac3f4188d38d}\label{controller_8c_a4a8dde2795d5ef486cf6ac3f4188d38d} 
+\index{controller.c@{controller.c}!json\_init@{json\_init}}
+\index{json\_init@{json\_init}!controller.c@{controller.c}}
+\doxysubsubsection{\texorpdfstring{json\_init()}{json\_init()}}
+{\footnotesize\ttfamily void json\+\_\+init (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structjson__t}{json\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{json }\end{DoxyParamCaption})}
+
+
+
+Inicjalizuje strukturę bufora JSON i resetuje wewnętrzny parser JSMN. 
+
+Zeruje całą zawartość struktury {\ttfamily json}, wywołuje {\ttfamily jsmn\+\_\+init} oraz ustawia wskaźnik {\ttfamily end\+\_\+ptr} na początek tablicy {\ttfamily str}.
+
+
+\begin{DoxyParams}{Parametry}
+{\em json} & Wskaźnik na inicjalizowaną strukturę \doxylink{structjson__t}{json\+\_\+t}. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{controller_8c_a355b77f23c3fac444dae01316ab480b5}\label{controller_8c_a355b77f23c3fac444dae01316ab480b5} 
+\index{controller.c@{controller.c}!json\_push\_char@{json\_push\_char}}
+\index{json\_push\_char@{json\_push\_char}!controller.c@{controller.c}}
+\doxysubsubsection{\texorpdfstring{json\_push\_char()}{json\_push\_char()}}
+{\footnotesize\ttfamily int json\+\_\+push\+\_\+char (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structjson__t}{json\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{json,  }\item[{char}]{c }\end{DoxyParamCaption})}
+
+
+
+Dopisuje pojedynczy znak do bufora JSON i śledzi zamykanie obiektu. 
+
+Znak zostaje dopisany na koniec bufora wraz ze znakiem kończącym `'\textbackslash{}0\textquotesingle{}`. Znak '\{\textquotesingle{} zwiększa licznik zagnieżdżenia i ustawia flagę {\ttfamily has\+\_\+body}, natomiast \textquotesingle{}\}\textquotesingle{} zmniejsza licznik. Po przekroczeniu rozmiaru {\ttfamily JSON\+\_\+\+SIZE} wysyłany jest komunikat błędu przez USART, a bufor zostaje wyczyszczony.
+
+
+\begin{DoxyParams}{Parametry}
+{\em json} & Wskaźnik na strukturę \doxylink{structjson__t}{json\+\_\+t}. \\
+\hline
+{\em c} & Odebrany znak do dopisania. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Zwraca}
+0 w przypadku powodzenia, 1 w przypadku przepełnienia bufora. 
+\end{DoxyReturn}
+\Hypertarget{controller_8c_aced079770fcb21a4ede4c14c71c6c4cb}\label{controller_8c_aced079770fcb21a4ede4c14c71c6c4cb} 
+\index{controller.c@{controller.c}!json\_ready@{json\_ready}}
+\index{json\_ready@{json\_ready}!controller.c@{controller.c}}
+\doxysubsubsection{\texorpdfstring{json\_ready()}{json\_ready()}}
+{\footnotesize\ttfamily int json\+\_\+ready (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structjson__t}{json\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{json }\end{DoxyParamCaption})}
+
+
+
+Sprawdza, czy w buforze znajduje się kompletny komunikat JSON gotowy do parsowania. 
+
+Komunikat uznawany jest za gotowy, gdy odebrano przynajmniej jeden znak \textquotesingle{}\{\textquotesingle{} ({\ttfamily has\+\_\+body} == 1) i wszystkie otwarte nawiasy klamrowe zostały zamknięte ({\ttfamily counter} == 0).
+
+
+\begin{DoxyParams}{Parametry}
+{\em json} & Wskaźnik na strukturę \doxylink{structjson__t}{json\+\_\+t}. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Zwraca}
+1 jeśli komunikat jest kompletny i gotowy do przetworzenia, 0 w przeciwnym razie. 
+\end{DoxyReturn}

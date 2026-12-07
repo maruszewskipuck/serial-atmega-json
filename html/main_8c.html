@@ -1,0 +1,366 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pl">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.10.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>My Project: Dokumentacja pliku main.c</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">My Project
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Wygenerowano przez Doxygen 1.10.0 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Szukaj');
+  $(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Wczytywanie...</div>
+<div class="SRStatus" id="Searching">Szukanie...</div>
+<div class="SRStatus" id="NoMatches">Brak dopasowań</div>
+</div>
+</div>
+</div>
+</div>
+
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Struktury danych</a> &#124;
+<a href="#define-members">Definicje</a> &#124;
+<a href="#func-members">Funkcje</a> &#124;
+<a href="#var-members">Zmienne</a>  </div>
+  <div class="headertitle"><div class="title">Dokumentacja pliku main.c</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Punkt wejścia aplikacji: obsługa bufora kołowego RX, przerwań USART/Timer1 oraz pętli głównej.  
+<a href="#details">Więcej...</a></p>
+<div class="textblock"><code>#include &lt;xc.h&gt;</code><br />
+<code>#include &lt;avr/interrupt.h&gt;</code><br />
+<code>#include &lt;avr/io.h&gt;</code><br />
+<code>#include &lt;stdbool.h&gt;</code><br />
+<code>#include &quot;<a class="el" href="controller_8h_source.html">controller.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="model_8h_source.html">model.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="view_8h_source.html">view.h</a>&quot;</code><br />
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Struktury danych</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structcirc__buff__t.html">circ_buff_t</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Struktura bufora kołowego (circular buffer) dla danych odbieranych szeregowo.  <a href="structcirc__buff__t.html#details">Więcej...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="define-members" name="define-members"></a>
+Definicje</h2></td></tr>
+<tr class="memitem:ab946e2e7f7679350627acfded8e2658b" id="r_ab946e2e7f7679350627acfded8e2658b"><td class="memItemLeft" align="right" valign="top"><a id="ab946e2e7f7679350627acfded8e2658b" name="ab946e2e7f7679350627acfded8e2658b"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><b>TEST</b></td></tr>
+<tr class="separator:ab946e2e7f7679350627acfded8e2658b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a43bafb28b29491ec7f871319b5a3b2f8" id="r_a43bafb28b29491ec7f871319b5a3b2f8"><td class="memItemLeft" align="right" valign="top"><a id="a43bafb28b29491ec7f871319b5a3b2f8" name="a43bafb28b29491ec7f871319b5a3b2f8"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><b>F_CPU</b>&#160;&#160;&#160;3686400UL</td></tr>
+<tr class="separator:a43bafb28b29491ec7f871319b5a3b2f8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6a53a6c94a70cc286e300a0ea8f46ba4" id="r_a6a53a6c94a70cc286e300a0ea8f46ba4"><td class="memItemLeft" align="right" valign="top"><a id="a6a53a6c94a70cc286e300a0ea8f46ba4" name="a6a53a6c94a70cc286e300a0ea8f46ba4"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><b>USART_BAUDRATE</b>&#160;&#160;&#160;9600</td></tr>
+<tr class="separator:a6a53a6c94a70cc286e300a0ea8f46ba4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa6b92cd101806fab27f766552beac344" id="r_aa6b92cd101806fab27f766552beac344"><td class="memItemLeft" align="right" valign="top"><a id="aa6b92cd101806fab27f766552beac344" name="aa6b92cd101806fab27f766552beac344"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><b>BAUD_PRESCALE</b>&#160;&#160;&#160;(((F_CPU / (USART_BAUDRATE * 16UL))) - 1)</td></tr>
+<tr class="separator:aa6b92cd101806fab27f766552beac344"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a87e97c2eb4e6eca4b3e939d25ae0ce3f" id="r_a87e97c2eb4e6eca4b3e939d25ae0ce3f"><td class="memItemLeft" align="right" valign="top"><a id="a87e97c2eb4e6eca4b3e939d25ae0ce3f" name="a87e97c2eb4e6eca4b3e939d25ae0ce3f"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><b>END_CHARACTER</b>&#160;&#160;&#160;13</td></tr>
+<tr class="separator:a87e97c2eb4e6eca4b3e939d25ae0ce3f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a40ad70cc6e2125af9340a4bc26a83764" id="r_a40ad70cc6e2125af9340a4bc26a83764"><td class="memItemLeft" align="right" valign="top"><a id="a40ad70cc6e2125af9340a4bc26a83764" name="a40ad70cc6e2125af9340a4bc26a83764"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><b>MAX_PORTS</b>&#160;&#160;&#160;8</td></tr>
+<tr class="separator:a40ad70cc6e2125af9340a4bc26a83764"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5202c5995115630d9447284c3a886bef" id="r_a5202c5995115630d9447284c3a886bef"><td class="memItemLeft" align="right" valign="top"><a id="a5202c5995115630d9447284c3a886bef" name="a5202c5995115630d9447284c3a886bef"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><b>PULLUP_MODE</b>&#160;&#160;&#160;0</td></tr>
+<tr class="separator:a5202c5995115630d9447284c3a886bef"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3d37ea04767d57788ff0577e89a88d1d" id="r_a3d37ea04767d57788ff0577e89a88d1d"><td class="memItemLeft" align="right" valign="top"><a id="a3d37ea04767d57788ff0577e89a88d1d" name="a3d37ea04767d57788ff0577e89a88d1d"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><b>RX_BUFFER_READY</b>&#160;&#160;&#160;0</td></tr>
+<tr class="separator:a3d37ea04767d57788ff0577e89a88d1d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a16b586b3ca74689f5bc849fb6e78d435" id="r_a16b586b3ca74689f5bc849fb6e78d435"><td class="memItemLeft" align="right" valign="top"><a id="a16b586b3ca74689f5bc849fb6e78d435" name="a16b586b3ca74689f5bc849fb6e78d435"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><b>RX_BUFFER_OVERFLOW_FLAG</b>&#160;&#160;&#160;1</td></tr>
+<tr class="separator:a16b586b3ca74689f5bc849fb6e78d435"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa796045363800e70aa9f638931393327" id="r_aa796045363800e70aa9f638931393327"><td class="memItemLeft" align="right" valign="top"><a id="aa796045363800e70aa9f638931393327" name="aa796045363800e70aa9f638931393327"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><b>RX_BYTE_SIZE</b>&#160;&#160;&#160;8</td></tr>
+<tr class="separator:aa796045363800e70aa9f638931393327"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+Funkcje</h2></td></tr>
+<tr class="memitem:a10275cccaf77239e657cab72b4f200b9" id="r_a10275cccaf77239e657cab72b4f200b9"><td class="memItemLeft" align="right" valign="top">short&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a10275cccaf77239e657cab72b4f200b9">circ_buff_push</a> (<a class="el" href="structcirc__buff__t.html">circ_buff_t</a> *c, char data)</td></tr>
+<tr class="memdesc:a10275cccaf77239e657cab72b4f200b9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Wstawia pojedynczy bajt danych na koniec bufora kołowego.  <br /></td></tr>
+<tr class="separator:a10275cccaf77239e657cab72b4f200b9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab01432f2b7c83f5bbda483ea2a1891b8" id="r_ab01432f2b7c83f5bbda483ea2a1891b8"><td class="memItemLeft" align="right" valign="top">short&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab01432f2b7c83f5bbda483ea2a1891b8">circ_buff_pop</a> (<a class="el" href="structcirc__buff__t.html">circ_buff_t</a> *c, char *data)</td></tr>
+<tr class="memdesc:ab01432f2b7c83f5bbda483ea2a1891b8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pobiera najstarszy bajt danych z początku bufora kołowego.  <br /></td></tr>
+<tr class="separator:ab01432f2b7c83f5bbda483ea2a1891b8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a78ab77b57cf2e00089f0a3a22508524c" id="r_a78ab77b57cf2e00089f0a3a22508524c"><td class="memItemLeft" align="right" valign="top"><a id="a78ab77b57cf2e00089f0a3a22508524c" name="a78ab77b57cf2e00089f0a3a22508524c"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><b>clock_init</b> (void)</td></tr>
+<tr class="memdesc:a78ab77b57cf2e00089f0a3a22508524c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Funkcja pomocnicza inicjalizacji zegara (obecnie zaślepka z instrukcją <code>NOP</code>). <br /></td></tr>
+<tr class="separator:a78ab77b57cf2e00089f0a3a22508524c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2cd7ab4f85af266e256ffffef8296819" id="r_a2cd7ab4f85af266e256ffffef8296819"><td class="memItemLeft" align="right" valign="top"><a id="a2cd7ab4f85af266e256ffffef8296819" name="a2cd7ab4f85af266e256ffffef8296819"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><b>transmit_char</b> (char data)</td></tr>
+<tr class="separator:a2cd7ab4f85af266e256ffffef8296819"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5b6ac96bda9f8be7e3f44e3a1916b2fa" id="r_a5b6ac96bda9f8be7e3f44e3a1916b2fa"><td class="memItemLeft" align="right" valign="top"><a id="a5b6ac96bda9f8be7e3f44e3a1916b2fa" name="a5b6ac96bda9f8be7e3f44e3a1916b2fa"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><b>transmit_cstr</b> (char *str)</td></tr>
+<tr class="separator:a5b6ac96bda9f8be7e3f44e3a1916b2fa"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7c8565e082e83677b97976ddcf90da9e" id="r_a7c8565e082e83677b97976ddcf90da9e"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7c8565e082e83677b97976ddcf90da9e">hasNext</a> (<a class="el" href="structcirc__buff__t.html">circ_buff_t</a> *c)</td></tr>
+<tr class="memdesc:a7c8565e082e83677b97976ddcf90da9e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sprawdza, czy w buforze kołowym znajdują się nieodczytane dane.  <br /></td></tr>
+<tr class="separator:a7c8565e082e83677b97976ddcf90da9e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3af5e37973b3977654366f911f8332cc" id="r_a3af5e37973b3977654366f911f8332cc"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3af5e37973b3977654366f911f8332cc">serial_init</a> (unsigned short ubrr)</td></tr>
+<tr class="memdesc:a3af5e37973b3977654366f911f8332cc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inicjalizuje interfejs komunikacji szeregowej USART mikrokontrolera AVR.  <br /></td></tr>
+<tr class="separator:a3af5e37973b3977654366f911f8332cc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab16889ae984b9b798989a0d239283cac" id="r_ab16889ae984b9b798989a0d239283cac"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab16889ae984b9b798989a0d239283cac">ISR</a> (TIMER1_OVF_vect)</td></tr>
+<tr class="memdesc:ab16889ae984b9b798989a0d239283cac"><td class="mdescLeft">&#160;</td><td class="mdescRight">Procedura obsługi przerwania przepełnienia licznika Timer1.  <br /></td></tr>
+<tr class="separator:ab16889ae984b9b798989a0d239283cac"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a68f52df99eb21e6ef4cf3dbcf0527f97" id="r_a68f52df99eb21e6ef4cf3dbcf0527f97"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a68f52df99eb21e6ef4cf3dbcf0527f97">ISR</a> (USART_RXC_vect)</td></tr>
+<tr class="memdesc:a68f52df99eb21e6ef4cf3dbcf0527f97"><td class="mdescLeft">&#160;</td><td class="mdescRight">Procedura obsługi przerwania zakończenia odbioru bajtu przez USART.  <br /></td></tr>
+<tr class="separator:a68f52df99eb21e6ef4cf3dbcf0527f97"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae66f6b31b5ad750f1fe042a706a4e3d4" id="r_ae66f6b31b5ad750f1fe042a706a4e3d4"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae66f6b31b5ad750f1fe042a706a4e3d4">main</a> ()</td></tr>
+<tr class="memdesc:ae66f6b31b5ad750f1fe042a706a4e3d4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Główna funkcja programu.  <br /></td></tr>
+<tr class="separator:ae66f6b31b5ad750f1fe042a706a4e3d4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="var-members" name="var-members"></a>
+Zmienne</h2></td></tr>
+<tr class="memitem:a65921b00a56d8a898b105f4aaba63458" id="r_a65921b00a56d8a898b105f4aaba63458"><td class="memItemLeft" align="right" valign="top"><a id="a65921b00a56d8a898b105f4aaba63458" name="a65921b00a56d8a898b105f4aaba63458"></a>
+volatile char&#160;</td><td class="memItemRight" valign="bottom"><b>events</b> = 0</td></tr>
+<tr class="separator:a65921b00a56d8a898b105f4aaba63458"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adec3664a1caade2691b3ff33f723ab6d" id="r_adec3664a1caade2691b3ff33f723ab6d"><td class="memItemLeft" align="right" valign="top"><a id="adec3664a1caade2691b3ff33f723ab6d" name="adec3664a1caade2691b3ff33f723ab6d"></a>
+volatile char&#160;</td><td class="memItemRight" valign="bottom"><b>buffer_array</b> [RX_BYTE_SIZE]</td></tr>
+<tr class="separator:adec3664a1caade2691b3ff33f723ab6d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9ceb53b8707493a526c7773864f2d5e8" id="r_a9ceb53b8707493a526c7773864f2d5e8"><td class="memItemLeft" align="right" valign="top"><a id="a9ceb53b8707493a526c7773864f2d5e8" name="a9ceb53b8707493a526c7773864f2d5e8"></a>
+<a class="el" href="structcirc__buff__t.html">circ_buff_t</a>&#160;</td><td class="memItemRight" valign="bottom"><b>rx_buffer</b> = {buffer_array,0,0,RX_BYTE_SIZE}</td></tr>
+<tr class="separator:a9ceb53b8707493a526c7773864f2d5e8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Opis szczegółowy</h2>
+<div class="textblock"><p>Punkt wejścia aplikacji: obsługa bufora kołowego RX, przerwań USART/Timer1 oraz pętli głównej. </p>
+<dl class="section author"><dt>Autor</dt><dd>Paw </dd></dl>
+<dl class="section date"><dt>Data</dt><dd>21 października 2026 </dd></dl>
+</div><h2 class="groupheader">Dokumentacja funkcji</h2>
+<a id="ab01432f2b7c83f5bbda483ea2a1891b8" name="ab01432f2b7c83f5bbda483ea2a1891b8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab01432f2b7c83f5bbda483ea2a1891b8">&#9670;&#160;</a></span>circ_buff_pop()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">short circ_buff_pop </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structcirc__buff__t.html">circ_buff_t</a> *</td>          <td class="paramname"><span class="paramname"><em>c</em>, </span></td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char *</td>          <td class="paramname"><span class="paramname"><em>data</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Pobiera najstarszy bajt danych z początku bufora kołowego. </p>
+<p>Operacja jest chroniona sekcją krytyczną (<code>cli()/<code>sei()</code>)</code> przed równoczesnym dostępem ze strony przerwania USART.</p>
+<dl class="params"><dt>Parametry</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir"></td><td class="paramname">c</td><td>Wskaźnik na strukturę bufora kołowego <a class="el" href="structcirc__buff__t.html">circ_buff_t</a>. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">data</td><td>Wskaźnik na zmienną, do której zostanie zapisany odczytany bajt. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Zwraca</dt><dd>0 w przypadku powodzenia, -1 gdy bufor jest pusty. </dd></dl>
+
+</div>
+</div>
+<a id="a10275cccaf77239e657cab72b4f200b9" name="a10275cccaf77239e657cab72b4f200b9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a10275cccaf77239e657cab72b4f200b9">&#9670;&#160;</a></span>circ_buff_push()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">short circ_buff_push </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structcirc__buff__t.html">circ_buff_t</a> *</td>          <td class="paramname"><span class="paramname"><em>c</em>, </span></td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char</td>          <td class="paramname"><span class="paramname"><em>data</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Wstawia pojedynczy bajt danych na koniec bufora kołowego. </p>
+<p>Operacja jest wykonywana w sekcji krytycznej (tymczasowe wyłączenie przerwań przez <code>cli()/<code>sei()</code>)</code>, aby zapobiec wyścigom z procedurą przerwania odbiorczego USART.</p>
+<dl class="params"><dt>Parametry</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">c</td><td>Wskaźnik na strukturę bufora kołowego <a class="el" href="structcirc__buff__t.html">circ_buff_t</a>. </td></tr>
+    <tr><td class="paramname">data</td><td>Bajt (znak) przeznaczony do zapisania w buforze. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Zwraca</dt><dd>0 w przypadku powodzenia, -1 gdy bufor jest przepełniony. </dd></dl>
+
+</div>
+</div>
+<a id="a7c8565e082e83677b97976ddcf90da9e" name="a7c8565e082e83677b97976ddcf90da9e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7c8565e082e83677b97976ddcf90da9e">&#9670;&#160;</a></span>hasNext()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int hasNext </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structcirc__buff__t.html">circ_buff_t</a> *</td>          <td class="paramname"><span class="paramname"><em>c</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Sprawdza, czy w buforze kołowym znajdują się nieodczytane dane. </p>
+<dl class="params"><dt>Parametry</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">c</td><td>Wskaźnik na strukturę bufora kołowego <a class="el" href="structcirc__buff__t.html">circ_buff_t</a>. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Zwraca</dt><dd>1 jeśli bufor zawiera co najmniej jeden bajt (<code>head</code> != tail), 0 gdy jest pusty. </dd></dl>
+
+</div>
+</div>
+<a id="ab16889ae984b9b798989a0d239283cac" name="ab16889ae984b9b798989a0d239283cac"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab16889ae984b9b798989a0d239283cac">&#9670;&#160;</a></span>ISR() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">ISR </td>
+          <td>(</td>
+          <td class="paramtype">TIMER1_OVF_vect</td>          <td class="paramname"><span class="paramname"></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Procedura obsługi przerwania przepełnienia licznika Timer1. </p>
+<p>Obecnie pełni funkcję testową, wysyłając znak '*' przez interfejs USART. </p>
+
+</div>
+</div>
+<a id="a68f52df99eb21e6ef4cf3dbcf0527f97" name="a68f52df99eb21e6ef4cf3dbcf0527f97"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a68f52df99eb21e6ef4cf3dbcf0527f97">&#9670;&#160;</a></span>ISR() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">ISR </td>
+          <td>(</td>
+          <td class="paramtype">USART_RXC_vect</td>          <td class="paramname"><span class="paramname"></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Procedura obsługi przerwania zakończenia odbioru bajtu przez USART. </p>
+<p>Odczytuje odebrany znak z rejestru <code>UDR</code> i zapisuje go bezpośrednio do bufora kołowego <code>rx_buffer</code>. Po odebraniu znaku terminującego &lsquo;&rsquo;\0'` ustawia flagę <code>RX_BUFFER_READY</code>, a w przypadku przepełnienia bufora ustawia flagę <code>RX_BUFFER_OVERFLOW_FLAG</code> w zmiennej <code>events</code>. </p>
+
+</div>
+</div>
+<a id="ae66f6b31b5ad750f1fe042a706a4e3d4" name="ae66f6b31b5ad750f1fe042a706a4e3d4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae66f6b31b5ad750f1fe042a706a4e3d4">&#9670;&#160;</a></span>main()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int main </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Główna funkcja programu. </p>
+<p>Inicjalizuje interfejs szeregowy USART oraz warstwę modelu z obserwatorem <a class="el" href="view_8c.html#aa01075a22f57ed237d1f15deaeab0db5">view_render_pin</a>, włącza globalne przerwania (<code>sei()</code>), a następnie w nieskończonej pętli przenosi znaki z bufora odbiorczego <code>rx_buffer</code> do bufora JSON kontrolera i wywołuje <a class="el" href="controller_8c.html#a5e31ee24fd62c18e458a708c29a7ee96">controller_process</a> po skompletowaniu pełnego komunikatu JSON.</p>
+<dl class="section return"><dt>Zwraca</dt><dd>Kod zakończenia programu (0; funkcja w normalnym trybie pracy nigdy nie kończy pętli głównej). </dd></dl>
+
+</div>
+</div>
+<a id="a3af5e37973b3977654366f911f8332cc" name="a3af5e37973b3977654366f911f8332cc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3af5e37973b3977654366f911f8332cc">&#9670;&#160;</a></span>serial_init()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void serial_init </td>
+          <td>(</td>
+          <td class="paramtype">unsigned short</td>          <td class="paramname"><span class="paramname"><em>ubrr</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Inicjalizuje interfejs komunikacji szeregowej USART mikrokontrolera AVR. </p>
+<p>Konfiguruje rejestr dzielnika prędkości transmisji (<code>UBRRL</code> na podstawie <code>BAUD_PRESCALE</code>), uruchamia odbiornik i nadajnik (<code>RXEN</code>, <code>TXEN</code>), włącza przerwanie zakończenia odbioru (<code>RXCIE</code>) oraz ustawia format ramki na 8 bitów danych (<code>UCSZ0</code>, <code>UCSZ1</code>).</p>
+<dl class="params"><dt>Parametry</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ubrr</td><td>Wartość dzielnika prędkości transmisji UBRR (obecnie w ciele funkcji używane jest makro <code>BAUD_PRESCALE</code>). </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+</div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Wygenerowano przez&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.10.0
+</small></address>
+</body>
+</html>

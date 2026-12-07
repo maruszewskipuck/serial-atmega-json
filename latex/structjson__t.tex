@@ -1,0 +1,89 @@
+\doxysection{Dokumentacja struktury json\+\_\+t}
+\hypertarget{structjson__t}{}\label{structjson__t}\index{json\_t@{json\_t}}
+
+
+Struktura przechowująca bufor odbieranego komunikatu JSON oraz stan parsera JSMN.  
+
+
+
+
+{\ttfamily \#include $<$controller.\+h$>$}
+
+\doxysubsubsection*{Pola danych}
+\begin{DoxyCompactItemize}
+\item 
+char \mbox{\hyperlink{structjson__t_aadbc3bf0a0fe979b109c0cdb7fb502d5}{str}} \mbox{[}JSON\+\_\+\+SIZE\mbox{]}
+\item 
+char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structjson__t_a0ccaebb8b504636042cd282de0f5e44f}{end\+\_\+ptr}}
+\item 
+char \mbox{\hyperlink{structjson__t_a1dd0815fb1bf3575a4571e1d727d5977}{counter}}
+\item 
+int \mbox{\hyperlink{structjson__t_a64049d22eba8ad8002ccc40f43533160}{i}}
+\item 
+int \mbox{\hyperlink{structjson__t_a2e1c33178c209f5c4f8a53358bf4fc2c}{r}}
+\item 
+char \mbox{\hyperlink{structjson__t_a84a2d485ba80d9c04ef76294aee2f197}{has\+\_\+body}}
+\item 
+jsmn\+\_\+parser \mbox{\hyperlink{structjson__t_a3d04ad21a4f95422fc54b2beca71f4d8}{p}}
+\item 
+jsmntok\+\_\+t \mbox{\hyperlink{structjson__t_af25acd02a85fb454f42fe16d7e35e989}{t}} \mbox{[}32\mbox{]}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Opis szczegółowy}
+Struktura przechowująca bufor odbieranego komunikatu JSON oraz stan parsera JSMN. 
+
+\doxysubsection{Dokumentacja pól}
+\Hypertarget{structjson__t_a1dd0815fb1bf3575a4571e1d727d5977}\label{structjson__t_a1dd0815fb1bf3575a4571e1d727d5977} 
+\index{json\_t@{json\_t}!counter@{counter}}
+\index{counter@{counter}!json\_t@{json\_t}}
+\doxysubsubsection{\texorpdfstring{counter}{counter}}
+{\footnotesize\ttfamily char json\+\_\+t\+::counter}
+
+Licznik bieżącego poziomu zagnieżdżenia nawiasów klamrowych (\textquotesingle{}\{\textquotesingle{} / \textquotesingle{}\}\textquotesingle{}). \Hypertarget{structjson__t_a0ccaebb8b504636042cd282de0f5e44f}\label{structjson__t_a0ccaebb8b504636042cd282de0f5e44f} 
+\index{json\_t@{json\_t}!end\_ptr@{end\_ptr}}
+\index{end\_ptr@{end\_ptr}!json\_t@{json\_t}}
+\doxysubsubsection{\texorpdfstring{end\_ptr}{end\_ptr}}
+{\footnotesize\ttfamily char\texorpdfstring{$\ast$}{*} json\+\_\+t\+::end\+\_\+ptr}
+
+Wskaźnik na bieżącą pozycję zapisu (koniec napisu) w buforze {\ttfamily str}. \Hypertarget{structjson__t_a84a2d485ba80d9c04ef76294aee2f197}\label{structjson__t_a84a2d485ba80d9c04ef76294aee2f197} 
+\index{json\_t@{json\_t}!has\_body@{has\_body}}
+\index{has\_body@{has\_body}!json\_t@{json\_t}}
+\doxysubsubsection{\texorpdfstring{has\_body}{has\_body}}
+{\footnotesize\ttfamily char json\+\_\+t\+::has\+\_\+body}
+
+Flaga informująca o odebraniu co najmniej jednego otwierającego nawiasu \textquotesingle{}\{\textquotesingle{}. \Hypertarget{structjson__t_a64049d22eba8ad8002ccc40f43533160}\label{structjson__t_a64049d22eba8ad8002ccc40f43533160} 
+\index{json\_t@{json\_t}!i@{i}}
+\index{i@{i}!json\_t@{json\_t}}
+\doxysubsubsection{\texorpdfstring{i}{i}}
+{\footnotesize\ttfamily int json\+\_\+t\+::i}
+
+Zmienna pomocnicza iteratora tokenów. \Hypertarget{structjson__t_a3d04ad21a4f95422fc54b2beca71f4d8}\label{structjson__t_a3d04ad21a4f95422fc54b2beca71f4d8} 
+\index{json\_t@{json\_t}!p@{p}}
+\index{p@{p}!json\_t@{json\_t}}
+\doxysubsubsection{\texorpdfstring{p}{p}}
+{\footnotesize\ttfamily jsmn\+\_\+parser json\+\_\+t\+::p}
+
+Instancja parsera JSMN. \Hypertarget{structjson__t_a2e1c33178c209f5c4f8a53358bf4fc2c}\label{structjson__t_a2e1c33178c209f5c4f8a53358bf4fc2c} 
+\index{json\_t@{json\_t}!r@{r}}
+\index{r@{r}!json\_t@{json\_t}}
+\doxysubsubsection{\texorpdfstring{r}{r}}
+{\footnotesize\ttfamily int json\+\_\+t\+::r}
+
+Liczba tokenów zwrócona przez {\ttfamily jsmn\+\_\+parse} (lub ujemny kod błędu). \Hypertarget{structjson__t_aadbc3bf0a0fe979b109c0cdb7fb502d5}\label{structjson__t_aadbc3bf0a0fe979b109c0cdb7fb502d5} 
+\index{json\_t@{json\_t}!str@{str}}
+\index{str@{str}!json\_t@{json\_t}}
+\doxysubsubsection{\texorpdfstring{str}{str}}
+{\footnotesize\ttfamily char json\+\_\+t\+::str\mbox{[}JSON\+\_\+\+SIZE\mbox{]}}
+
+Bufor znakowy na przychodzący komunikat JSON. \Hypertarget{structjson__t_af25acd02a85fb454f42fe16d7e35e989}\label{structjson__t_af25acd02a85fb454f42fe16d7e35e989} 
+\index{json\_t@{json\_t}!t@{t}}
+\index{t@{t}!json\_t@{json\_t}}
+\doxysubsubsection{\texorpdfstring{t}{t}}
+{\footnotesize\ttfamily jsmntok\+\_\+t json\+\_\+t\+::t\mbox{[}32\mbox{]}}
+
+Tablica wyodrębnionych tokenów JSON. 
+
+Dokumentacja dla tej struktury została wygenerowana z pliku\+:\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{controller_8h}{controller.\+h}}\end{DoxyCompactItemize}

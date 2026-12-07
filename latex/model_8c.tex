@@ -1,0 +1,110 @@
+\doxysection{Dokumentacja pliku model.\+c}
+\hypertarget{model_8c}{}\label{model_8c}\index{model.c@{model.c}}
+
+
+Implementacja warstwy modelu odpowiedzialnej za przechowywanie i utrwalanie konfiguracji pinów.  
+
+
+{\ttfamily \#include "{}model.\+h"{}}\newline
+\doxysubsubsection*{Definicje}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{model_8c_a40ad70cc6e2125af9340a4bc26a83764}\label{model_8c_a40ad70cc6e2125af9340a4bc26a83764} 
+\#define {\bfseries MAX\+\_\+\+PORTS}~32
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Funkcje}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{model_8c_a2d239882173d3d17ce09a408b81e6b0b}{model\+\_\+init}} (\mbox{\hyperlink{model_8h_a2a56864d53558ef3d8e948ab2126d95a}{model\+\_\+observer\+\_\+t}} observer)
+\begin{DoxyCompactList}\small\item\em Inicjalizuje warstwę modelu, wczytując konfigurację pinów z pamięci EEPROM. \end{DoxyCompactList}\item 
+char \mbox{\hyperlink{model_8c_a564c24e861c9e32cad0767fd337b68eb}{model\+\_\+update\+\_\+pin}} (\mbox{\hyperlink{structport__t}{port\+\_\+t}} \texorpdfstring{$\ast$}{*}new\+\_\+cfg)
+\begin{DoxyCompactList}\small\item\em Aktualizuje konfigurację wskazanego pinu w pamięci RAM i powiadamia obserwatora. \end{DoxyCompactList}\item 
+char \mbox{\hyperlink{model_8c_a427deed5ede487501003cdef8e4c5cee}{model\+\_\+update\+\_\+and\+\_\+persist\+\_\+pin}} (\mbox{\hyperlink{structport__t}{port\+\_\+t}} \texorpdfstring{$\ast$}{*}new\+\_\+cfg)
+\begin{DoxyCompactList}\small\item\em Aktualizuje konfigurację pinu i utrwala ją w pamięci EEPROM. \end{DoxyCompactList}\item 
+char \mbox{\hyperlink{model_8c_ad4024d59952b415d36ca80cc4d6aa61b}{model\+\_\+get\+\_\+pin}} (char port, char pos, \mbox{\hyperlink{structport__t}{port\+\_\+t}} \texorpdfstring{$\ast$}{*}out\+\_\+cfg)
+\begin{DoxyCompactList}\small\item\em Pobiera bieżącą konfigurację i stan wskazanego pinu z pamięci RAM. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Opis szczegółowy}
+Implementacja warstwy modelu odpowiedzialnej za przechowywanie i utrwalanie konfiguracji pinów. 
+
+
+
+\doxysubsection{Dokumentacja funkcji}
+\Hypertarget{model_8c_ad4024d59952b415d36ca80cc4d6aa61b}\label{model_8c_ad4024d59952b415d36ca80cc4d6aa61b} 
+\index{model.c@{model.c}!model\_get\_pin@{model\_get\_pin}}
+\index{model\_get\_pin@{model\_get\_pin}!model.c@{model.c}}
+\doxysubsubsection{\texorpdfstring{model\_get\_pin()}{model\_get\_pin()}}
+{\footnotesize\ttfamily char model\+\_\+get\+\_\+pin (\begin{DoxyParamCaption}\item[{char}]{port,  }\item[{char}]{pos,  }\item[{\mbox{\hyperlink{structport__t}{port\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{out\+\_\+cfg }\end{DoxyParamCaption})}
+
+
+
+Pobiera bieżącą konfigurację i stan wskazanego pinu z pamięci RAM. 
+
+
+\begin{DoxyParams}{Parametry}
+{\em port} & Nazwa portu (od \textquotesingle{}A\textquotesingle{} do \textquotesingle{}D\textquotesingle{}). \\
+\hline
+{\em pos} & Numer pinu w porcie (od 0 do 7). \\
+\hline
+{\em out\+\_\+cfg} & Wskaźnik na strukturę docelową, do której zostaną skopiowane dane pinu. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Zwraca}
+0 w przypadku powodzenia, -\/1 gdy podano nieprawidłowy port lub numer pinu. 
+\end{DoxyReturn}
+\Hypertarget{model_8c_a2d239882173d3d17ce09a408b81e6b0b}\label{model_8c_a2d239882173d3d17ce09a408b81e6b0b} 
+\index{model.c@{model.c}!model\_init@{model\_init}}
+\index{model\_init@{model\_init}!model.c@{model.c}}
+\doxysubsubsection{\texorpdfstring{model\_init()}{model\_init()}}
+{\footnotesize\ttfamily void model\+\_\+init (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{model_8h_a2a56864d53558ef3d8e948ab2126d95a}{model\+\_\+observer\+\_\+t}}}]{observer }\end{DoxyParamCaption})}
+
+
+
+Inicjalizuje warstwę modelu, wczytując konfigurację pinów z pamięci EEPROM. 
+
+Rejestruje funkcję obserwatora odpowiedzialną za odwzorowanie zmian na rejestrach sprzętowych mikrokontrolera. Następnie odczytuje z EEPROM konfigurację wszystkich pinów; dla wpisów o nieprawidłowym oznaczeniu portu ustawia wartości domyślne (wejście, stan 0), zapisuje je w EEPROM oraz powiadamia zarejestrowanego obserwatora.
+
+
+\begin{DoxyParams}{Parametry}
+{\em observer} & Wskaźnik na funkcję zwrotną aktualizującą warstwę widoku (rejestry sprzętowe). \\
+\hline
+\end{DoxyParams}
+\Hypertarget{model_8c_a427deed5ede487501003cdef8e4c5cee}\label{model_8c_a427deed5ede487501003cdef8e4c5cee} 
+\index{model.c@{model.c}!model\_update\_and\_persist\_pin@{model\_update\_and\_persist\_pin}}
+\index{model\_update\_and\_persist\_pin@{model\_update\_and\_persist\_pin}!model.c@{model.c}}
+\doxysubsubsection{\texorpdfstring{model\_update\_and\_persist\_pin()}{model\_update\_and\_persist\_pin()}}
+{\footnotesize\ttfamily char model\+\_\+update\+\_\+and\+\_\+persist\+\_\+pin (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structport__t}{port\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{new\+\_\+cfg }\end{DoxyParamCaption})}
+
+
+
+Aktualizuje konfigurację pinu i utrwala ją w pamięci EEPROM. 
+
+
+\begin{DoxyParams}{Parametry}
+{\em new\+\_\+cfg} & Wskaźnik na strukturę z nową konfiguracją pinu. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Zwraca}
+0 w przypadku zapisania konfiguracji, -\/1 w przeciwnym razie. 
+\end{DoxyReturn}
+\Hypertarget{model_8c_a564c24e861c9e32cad0767fd337b68eb}\label{model_8c_a564c24e861c9e32cad0767fd337b68eb} 
+\index{model.c@{model.c}!model\_update\_pin@{model\_update\_pin}}
+\index{model\_update\_pin@{model\_update\_pin}!model.c@{model.c}}
+\doxysubsubsection{\texorpdfstring{model\_update\_pin()}{model\_update\_pin()}}
+{\footnotesize\ttfamily char model\+\_\+update\+\_\+pin (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structport__t}{port\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{new\+\_\+cfg }\end{DoxyParamCaption})}
+
+
+
+Aktualizuje konfigurację wskazanego pinu w pamięci RAM i powiadamia obserwatora. 
+
+Wyszukuje pin na podstawie pól {\ttfamily port} oraz {\ttfamily position} w strukturze {\ttfamily new\+\_\+cfg}, aktualizuje jego kierunek ({\ttfamily dir}) i wartość ({\ttfamily val}), a następnie wywołuje zarejestrowaną funkcję obserwatora.
+
+
+\begin{DoxyParams}{Parametry}
+{\em new\+\_\+cfg} & Wskaźnik na strukturę z nową konfiguracją pinu. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Zwraca}
+0 w przypadku powodzenia, -\/1 gdy brak zarejestrowanego obserwatora lub podano nieprawidłowy port/pin. 
+\end{DoxyReturn}

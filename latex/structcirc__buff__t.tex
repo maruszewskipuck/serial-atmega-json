@@ -1,0 +1,53 @@
+\doxysection{Dokumentacja struktury circ\+\_\+buff\+\_\+t}
+\hypertarget{structcirc__buff__t}{}\label{structcirc__buff__t}\index{circ\_buff\_t@{circ\_buff\_t}}
+
+
+Struktura bufora kołowego (circular buffer) dla danych odbieranych szeregowo.  
+
+
+\doxysubsubsection*{Pola danych}
+\begin{DoxyCompactItemize}
+\item 
+volatile char \texorpdfstring{$\ast$}{*}const \mbox{\hyperlink{structcirc__buff__t_a86f92437737c56c900c49c46e68fe568}{buffer}}
+\item 
+volatile short \mbox{\hyperlink{structcirc__buff__t_a7c43d4ec1bd859e0c8c5e63070b9dd83}{head}}
+\item 
+volatile short \mbox{\hyperlink{structcirc__buff__t_a622d5109bc4163a1a33b4d33b074ac4b}{tail}}
+\item 
+const short \mbox{\hyperlink{structcirc__buff__t_a9347b5070bf0550936b5436fcc49fe09}{maxlen}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Opis szczegółowy}
+Struktura bufora kołowego (circular buffer) dla danych odbieranych szeregowo. 
+
+\doxysubsection{Dokumentacja pól}
+\Hypertarget{structcirc__buff__t_a86f92437737c56c900c49c46e68fe568}\label{structcirc__buff__t_a86f92437737c56c900c49c46e68fe568} 
+\index{circ\_buff\_t@{circ\_buff\_t}!buffer@{buffer}}
+\index{buffer@{buffer}!circ\_buff\_t@{circ\_buff\_t}}
+\doxysubsubsection{\texorpdfstring{buffer}{buffer}}
+{\footnotesize\ttfamily volatile char\texorpdfstring{$\ast$}{*} const circ\+\_\+buff\+\_\+t\+::buffer}
+
+Wskaźnik na początek tablicy przechowującej bajty bufora. \Hypertarget{structcirc__buff__t_a7c43d4ec1bd859e0c8c5e63070b9dd83}\label{structcirc__buff__t_a7c43d4ec1bd859e0c8c5e63070b9dd83} 
+\index{circ\_buff\_t@{circ\_buff\_t}!head@{head}}
+\index{head@{head}!circ\_buff\_t@{circ\_buff\_t}}
+\doxysubsubsection{\texorpdfstring{head}{head}}
+{\footnotesize\ttfamily volatile short circ\+\_\+buff\+\_\+t\+::head}
+
+Indeks miejsca zapisu kolejnego znaku (inkrementowany po zapisie). \Hypertarget{structcirc__buff__t_a9347b5070bf0550936b5436fcc49fe09}\label{structcirc__buff__t_a9347b5070bf0550936b5436fcc49fe09} 
+\index{circ\_buff\_t@{circ\_buff\_t}!maxlen@{maxlen}}
+\index{maxlen@{maxlen}!circ\_buff\_t@{circ\_buff\_t}}
+\doxysubsubsection{\texorpdfstring{maxlen}{maxlen}}
+{\footnotesize\ttfamily const short circ\+\_\+buff\+\_\+t\+::maxlen}
+
+Maksymalny rozmiar (pojemność tablicy) bufora kołowego. \Hypertarget{structcirc__buff__t_a622d5109bc4163a1a33b4d33b074ac4b}\label{structcirc__buff__t_a622d5109bc4163a1a33b4d33b074ac4b} 
+\index{circ\_buff\_t@{circ\_buff\_t}!tail@{tail}}
+\index{tail@{tail}!circ\_buff\_t@{circ\_buff\_t}}
+\doxysubsubsection{\texorpdfstring{tail}{tail}}
+{\footnotesize\ttfamily volatile short circ\+\_\+buff\+\_\+t\+::tail}
+
+Indeks miejsca odczytu najstarszego znaku z bufora. 
+
+Dokumentacja dla tej struktury została wygenerowana z pliku\+:\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{main_8c}{main.\+c}}\end{DoxyCompactItemize}

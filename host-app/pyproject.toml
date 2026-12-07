@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "serial-atmega-json-host"
+version = "0.1.0"
+description = "CLI and expandable localhost REST service for sending JSON to ATmega over a COM port."
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "pyserial>=3.5",
+]
+
+[project.optional-dependencies]
+web = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+]
+
+[project.scripts]
+serial-json = "app.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["app*"]

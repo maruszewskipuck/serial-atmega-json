@@ -1,0 +1,268 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pl">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.10.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>My Project: Dokumentacja pliku model.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">My Project
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Wygenerowano przez Doxygen 1.10.0 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Szukaj');
+  $(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Wczytywanie...</div>
+<div class="SRStatus" id="Searching">Szukanie...</div>
+<div class="SRStatus" id="NoMatches">Brak dopasowań</div>
+</div>
+</div>
+</div>
+</div>
+
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Struktury danych</a> &#124;
+<a href="#define-members">Definicje</a> &#124;
+<a href="#typedef-members">Definicje typów</a> &#124;
+<a href="#func-members">Funkcje</a>  </div>
+  <div class="headertitle"><div class="title">Dokumentacja pliku model.h</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Definicje struktur oraz interfejsu publicznego warstwy modelu (zarządzanie stanem pinów i pamięcią EEPROM).  
+<a href="#details">Więcej...</a></p>
+<div class="textblock"><code>#include &lt;xc.h&gt;</code><br />
+<code>#include &lt;avr/eeprom.h&gt;</code><br />
+</div>
+<p><a href="model_8h_source.html">Idź do kodu źródłowego tego pliku.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Struktury danych</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structport__t.html">port_t</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Struktura reprezentująca konfigurację oraz stan pojedynczego pinu I/O.  <a href="structport__t.html#details">Więcej...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="typedef-members" name="typedef-members"></a>
+Definicje typów</h2></td></tr>
+<tr class="memitem:a2a56864d53558ef3d8e948ab2126d95a" id="r_a2a56864d53558ef3d8e948ab2126d95a"><td class="memItemLeft" align="right" valign="top">typedef int(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2a56864d53558ef3d8e948ab2126d95a">model_observer_t</a>) (<a class="el" href="structport__t.html">port_t</a> *changed_pin)</td></tr>
+<tr class="memdesc:a2a56864d53558ef3d8e948ab2126d95a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Typ funkcji zwrotnej (obserwatora) powiadamiającej warstwę widoku o zmianie konfiguracji pinu.  <br /></td></tr>
+<tr class="separator:a2a56864d53558ef3d8e948ab2126d95a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+Funkcje</h2></td></tr>
+<tr class="memitem:a2d239882173d3d17ce09a408b81e6b0b" id="r_a2d239882173d3d17ce09a408b81e6b0b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2d239882173d3d17ce09a408b81e6b0b">model_init</a> (<a class="el" href="#a2a56864d53558ef3d8e948ab2126d95a">model_observer_t</a> observer)</td></tr>
+<tr class="memdesc:a2d239882173d3d17ce09a408b81e6b0b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inicjalizuje warstwę modelu, wczytując konfigurację pinów z pamięci EEPROM.  <br /></td></tr>
+<tr class="separator:a2d239882173d3d17ce09a408b81e6b0b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a564c24e861c9e32cad0767fd337b68eb" id="r_a564c24e861c9e32cad0767fd337b68eb"><td class="memItemLeft" align="right" valign="top">char&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a564c24e861c9e32cad0767fd337b68eb">model_update_pin</a> (<a class="el" href="structport__t.html">port_t</a> *new_cfg)</td></tr>
+<tr class="memdesc:a564c24e861c9e32cad0767fd337b68eb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Aktualizuje konfigurację wskazanego pinu w pamięci RAM i powiadamia obserwatora.  <br /></td></tr>
+<tr class="separator:a564c24e861c9e32cad0767fd337b68eb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad4024d59952b415d36ca80cc4d6aa61b" id="r_ad4024d59952b415d36ca80cc4d6aa61b"><td class="memItemLeft" align="right" valign="top">char&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad4024d59952b415d36ca80cc4d6aa61b">model_get_pin</a> (char port, char pos, <a class="el" href="structport__t.html">port_t</a> *out_cfg)</td></tr>
+<tr class="memdesc:ad4024d59952b415d36ca80cc4d6aa61b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pobiera bieżącą konfigurację i stan wskazanego pinu z pamięci RAM.  <br /></td></tr>
+<tr class="separator:ad4024d59952b415d36ca80cc4d6aa61b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a427deed5ede487501003cdef8e4c5cee" id="r_a427deed5ede487501003cdef8e4c5cee"><td class="memItemLeft" align="right" valign="top">char&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a427deed5ede487501003cdef8e4c5cee">model_update_and_persist_pin</a> (<a class="el" href="structport__t.html">port_t</a> *new_cfg)</td></tr>
+<tr class="memdesc:a427deed5ede487501003cdef8e4c5cee"><td class="mdescLeft">&#160;</td><td class="mdescRight">Aktualizuje konfigurację pinu i utrwala ją w pamięci EEPROM.  <br /></td></tr>
+<tr class="separator:a427deed5ede487501003cdef8e4c5cee"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Opis szczegółowy</h2>
+<div class="textblock"><p>Definicje struktur oraz interfejsu publicznego warstwy modelu (zarządzanie stanem pinów i pamięcią EEPROM). </p>
+<dl class="section author"><dt>Autor</dt><dd>Paw </dd></dl>
+<dl class="section date"><dt>Data</dt><dd>28 listopada 2026 </dd></dl>
+</div><h2 class="groupheader">Dokumentacja definicji typów</h2>
+<a id="a2a56864d53558ef3d8e948ab2126d95a" name="a2a56864d53558ef3d8e948ab2126d95a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2a56864d53558ef3d8e948ab2126d95a">&#9670;&#160;</a></span>model_observer_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef int(* model_observer_t) (<a class="el" href="structport__t.html">port_t</a> *changed_pin)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Typ funkcji zwrotnej (obserwatora) powiadamiającej warstwę widoku o zmianie konfiguracji pinu. </p>
+<dl class="params"><dt>Parametry</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">changed_pin</td><td>Wskaźnik na strukturę zmodyfikowanego pinu. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Zwraca</dt><dd>Kod statusu wykonania operacji w warstwie widoku (0 oznacza powodzenie). </dd></dl>
+
+</div>
+</div>
+<h2 class="groupheader">Dokumentacja funkcji</h2>
+<a id="ad4024d59952b415d36ca80cc4d6aa61b" name="ad4024d59952b415d36ca80cc4d6aa61b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad4024d59952b415d36ca80cc4d6aa61b">&#9670;&#160;</a></span>model_get_pin()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">char model_get_pin </td>
+          <td>(</td>
+          <td class="paramtype">char</td>          <td class="paramname"><span class="paramname"><em>port</em>, </span></td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char</td>          <td class="paramname"><span class="paramname"><em>pos</em>, </span></td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structport__t.html">port_t</a> *</td>          <td class="paramname"><span class="paramname"><em>out_cfg</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Pobiera bieżącą konfigurację i stan wskazanego pinu z pamięci RAM. </p>
+<dl class="params"><dt>Parametry</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">port</td><td>Nazwa portu (od 'A' do 'D'). </td></tr>
+    <tr><td class="paramname">pos</td><td>Numer pinu w porcie (od 0 do 7). </td></tr>
+    <tr><td class="paramname">out_cfg</td><td>Wskaźnik na strukturę docelową, do której zostaną skopiowane dane pinu. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Zwraca</dt><dd>0 w przypadku powodzenia, -1 gdy podano nieprawidłowy port lub numer pinu. </dd></dl>
+
+</div>
+</div>
+<a id="a2d239882173d3d17ce09a408b81e6b0b" name="a2d239882173d3d17ce09a408b81e6b0b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2d239882173d3d17ce09a408b81e6b0b">&#9670;&#160;</a></span>model_init()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void model_init </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a2a56864d53558ef3d8e948ab2126d95a">model_observer_t</a></td>          <td class="paramname"><span class="paramname"><em>observer</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Inicjalizuje warstwę modelu, wczytując konfigurację pinów z pamięci EEPROM. </p>
+<p>Rejestruje funkcję obserwatora odpowiedzialną za odwzorowanie zmian na rejestrach sprzętowych mikrokontrolera. Następnie odczytuje z EEPROM konfigurację wszystkich pinów; dla wpisów o nieprawidłowym oznaczeniu portu ustawia wartości domyślne (wejście, stan 0), zapisuje je w EEPROM oraz powiadamia zarejestrowanego obserwatora.</p>
+<dl class="params"><dt>Parametry</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">observer</td><td>Wskaźnik na funkcję zwrotną aktualizującą warstwę widoku (rejestry sprzętowe). </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a427deed5ede487501003cdef8e4c5cee" name="a427deed5ede487501003cdef8e4c5cee"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a427deed5ede487501003cdef8e4c5cee">&#9670;&#160;</a></span>model_update_and_persist_pin()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">char model_update_and_persist_pin </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structport__t.html">port_t</a> *</td>          <td class="paramname"><span class="paramname"><em>new_cfg</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Aktualizuje konfigurację pinu i utrwala ją w pamięci EEPROM. </p>
+<dl class="params"><dt>Parametry</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">new_cfg</td><td>Wskaźnik na strukturę z nową konfiguracją pinu. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Zwraca</dt><dd>0 w przypadku zapisania konfiguracji, -1 w przeciwnym razie. </dd></dl>
+
+</div>
+</div>
+<a id="a564c24e861c9e32cad0767fd337b68eb" name="a564c24e861c9e32cad0767fd337b68eb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a564c24e861c9e32cad0767fd337b68eb">&#9670;&#160;</a></span>model_update_pin()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">char model_update_pin </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structport__t.html">port_t</a> *</td>          <td class="paramname"><span class="paramname"><em>new_cfg</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Aktualizuje konfigurację wskazanego pinu w pamięci RAM i powiadamia obserwatora. </p>
+<p>Wyszukuje pin na podstawie pól <code>port</code> oraz <code>position</code> w strukturze <code>new_cfg</code>, aktualizuje jego kierunek (<code>dir</code>) i wartość (<code>val</code>), a następnie wywołuje zarejestrowaną funkcję obserwatora.</p>
+<dl class="params"><dt>Parametry</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">new_cfg</td><td>Wskaźnik na strukturę z nową konfiguracją pinu. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Zwraca</dt><dd>0 w przypadku powodzenia, -1 gdy brak zarejestrowanego obserwatora lub podano nieprawidłowy port/pin. </dd></dl>
+
+</div>
+</div>
+</div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Wygenerowano przez&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.10.0
+</small></address>
+</body>
+</html>

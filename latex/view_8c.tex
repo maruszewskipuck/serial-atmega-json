@@ -1,0 +1,105 @@
+\doxysection{Dokumentacja pliku view.\+c}
+\hypertarget{view_8c}{}\label{view_8c}\index{view.c@{view.c}}
+
+
+Implementacja warstwy widoku (transmisja szeregowa USART i sterowanie rejestrami portów AVR).  
+
+
+{\ttfamily \#include $<$avr/io.\+h$>$}\newline
+{\ttfamily \#include $<$stdlib.\+h$>$}\newline
+{\ttfamily \#include "{}view.\+h"{}}\newline
+\doxysubsubsection*{Funkcje}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{view_8c_a2cd7ab4f85af266e256ffffef8296819}{transmit\+\_\+char}} (char data)
+\begin{DoxyCompactList}\small\item\em Wysyła pojedynczy znak przez interfejs szeregowy USART. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{view_8c_a5b6ac96bda9f8be7e3f44e3a1916b2fa}{transmit\+\_\+cstr}} (char \texorpdfstring{$\ast$}{*}str)
+\begin{DoxyCompactList}\small\item\em Wysyła łańcuch znaków zakończony znakiem pustym (`'\textbackslash{}0\textquotesingle{}\`{}) przez USART. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{view_8c_a4af5e92939d8f40e2b8e78719de70035}{println}} (char \texorpdfstring{$\ast$}{*}str)
+\begin{DoxyCompactList}\small\item\em Wysyła łańcuch znaków przez USART z dopisaniem znaku nowej linii ({\ttfamily "{}\textbackslash{}r\textbackslash{}n"{}}). \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{view_8c_aa01075a22f57ed237d1f15deaeab0db5}{view\+\_\+render\+\_\+pin}} (\mbox{\hyperlink{structport__t}{port\+\_\+t}} \texorpdfstring{$\ast$}{*}port)
+\begin{DoxyCompactList}\small\item\em Odwzorowuje konfigurację pinu ze struktury \doxylink{structport__t}{port\+\_\+t} na fizyczne rejestry mikrokontrolera. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Opis szczegółowy}
+Implementacja warstwy widoku (transmisja szeregowa USART i sterowanie rejestrami portów AVR). 
+
+
+
+\doxysubsection{Dokumentacja funkcji}
+\Hypertarget{view_8c_a4af5e92939d8f40e2b8e78719de70035}\label{view_8c_a4af5e92939d8f40e2b8e78719de70035} 
+\index{view.c@{view.c}!println@{println}}
+\index{println@{println}!view.c@{view.c}}
+\doxysubsubsection{\texorpdfstring{println()}{println()}}
+{\footnotesize\ttfamily void println (\begin{DoxyParamCaption}\item[{char \texorpdfstring{$\ast$}{*}}]{str }\end{DoxyParamCaption})}
+
+
+
+Wysyła łańcuch znaków przez USART z dopisaniem znaku nowej linii ({\ttfamily "{}\textbackslash{}r\textbackslash{}n"{}}). 
+
+
+\begin{DoxyParams}{Parametry}
+{\em str} & Wskaźnik na łańcuch znaków (C-\/string) do wysłania. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{view_8c_a2cd7ab4f85af266e256ffffef8296819}\label{view_8c_a2cd7ab4f85af266e256ffffef8296819} 
+\index{view.c@{view.c}!transmit\_char@{transmit\_char}}
+\index{transmit\_char@{transmit\_char}!view.c@{view.c}}
+\doxysubsubsection{\texorpdfstring{transmit\_char()}{transmit\_char()}}
+{\footnotesize\ttfamily void transmit\+\_\+char (\begin{DoxyParamCaption}\item[{char}]{data }\end{DoxyParamCaption})}
+
+
+
+Wysyła pojedynczy znak przez interfejs szeregowy USART. 
+
+Funkcja blokuje wykonanie do momentu zwolnienia bufora nadawczego (ustawienia flagi {\ttfamily UDRE}), po czym wpisuje bajt {\ttfamily data} do rejestru nadawczego {\ttfamily UDR}.
+
+
+\begin{DoxyParams}{Parametry}
+{\em data} & Bajt (znak) przeznaczony do wysłania. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{view_8c_a5b6ac96bda9f8be7e3f44e3a1916b2fa}\label{view_8c_a5b6ac96bda9f8be7e3f44e3a1916b2fa} 
+\index{view.c@{view.c}!transmit\_cstr@{transmit\_cstr}}
+\index{transmit\_cstr@{transmit\_cstr}!view.c@{view.c}}
+\doxysubsubsection{\texorpdfstring{transmit\_cstr()}{transmit\_cstr()}}
+{\footnotesize\ttfamily void transmit\+\_\+cstr (\begin{DoxyParamCaption}\item[{char \texorpdfstring{$\ast$}{*}}]{str }\end{DoxyParamCaption})}
+
+
+
+Wysyła łańcuch znaków zakończony znakiem pustym (`'\textbackslash{}0\textquotesingle{}\`{}) przez USART. 
+
+Kolejne znaki przekazanego napisu są wysyłane synchronicznie przy użyciu transmit\+\_\+char.
+
+
+\begin{DoxyParams}{Parametry}
+{\em str} & Wskaźnik na łańcuch znaków (C-\/string) do wysłania. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{view_8c_aa01075a22f57ed237d1f15deaeab0db5}\label{view_8c_aa01075a22f57ed237d1f15deaeab0db5} 
+\index{view.c@{view.c}!view\_render\_pin@{view\_render\_pin}}
+\index{view\_render\_pin@{view\_render\_pin}!view.c@{view.c}}
+\doxysubsubsection{\texorpdfstring{view\_render\_pin()}{view\_render\_pin()}}
+{\footnotesize\ttfamily int view\+\_\+render\+\_\+pin (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structport__t}{port\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{port }\end{DoxyParamCaption})}
+
+
+
+Odwzorowuje konfigurację pinu ze struktury \doxylink{structport__t}{port\+\_\+t} na fizyczne rejestry mikrokontrolera. 
+
+Obsługuje porty od \textquotesingle{}A\textquotesingle{} do \textquotesingle{}D\textquotesingle{} z uwzględnieniem ograniczeń sprzętowych\+:
+\begin{DoxyItemize}
+\item Porty A i B\+: piny 0–7.
+\item Port C\+: przy {\ttfamily PORT\+\_\+\+C\+\_\+\+LOCK} == 1 dozwolone są piny 0–1 oraz 6–7; w przeciwnym razie 0–7.
+\item Port D\+: dozwolone są piny 2–7 (piny 0–1 zarezerwowane dla USART).
+\end{DoxyItemize}
+
+Dla pinu skonfigurowanego jako wyjście ({\ttfamily dir} != 0) ustawia kierunek w {\ttfamily DDRx} i stan w {\ttfamily PORTx}. Dla pinu wejściowego ({\ttfamily dir} == 0) zeruje bit kierunku, konfiguruje pull-\/up zgodnie z {\ttfamily PULLUP\+\_\+\+MODE} oraz zapisuje odczytany z {\ttfamily PINx} stan logiczny w polu {\ttfamily port-\/\texorpdfstring{$>$}{>}val}.
+
+
+\begin{DoxyParams}[1]{Parametry}
+\mbox{\texttt{ in,out}}  & {\em port} & Wskaźnik na strukturę konfiguracji pinu; w trybie wejścia pole {\ttfamily val} zostaje zaktualizowane. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Zwraca}
+0 w przypadku powodzenia, -\/1 gdy podano nieobsługiwany port lub niedozwolony numer pinu. 
+\end{DoxyReturn}

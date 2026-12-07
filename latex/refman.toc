@@ -1,0 +1,103 @@
+\@ifundefined {etoctocstyle}{\let \etoc@startlocaltoc \@gobble \let \etoc@settocdepth \@gobble \let \etoc@depthtag \@gobble \let \etoc@setlocaltop \@gobble \let \etoc@setlocaltopname \@gobble }{}
+\babel@toc {polish}{}\relax 
+\contentsline {chapter}{\numberline {1}serial-\/atmega-\/json}{1}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Getting Started}{1}{section.1.1}%
+\contentsline {section}{\numberline {1.2}Project Structure}{1}{section.1.2}%
+\contentsline {chapter}{\numberline {2}Indeks struktur danych}{3}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Struktury danych}{3}{section.2.1}%
+\contentsline {chapter}{\numberline {3}Indeks plików}{5}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Lista plików}{5}{section.3.1}%
+\contentsline {chapter}{\numberline {4}Dokumentacja struktur danych}{7}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Dokumentacja struktury circ\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}buff\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}t}{7}{section.4.1}%
+\contentsline {subsection}{\numberline {4.1.1}Opis szczegółowy}{7}{subsection.4.1.1}%
+\contentsline {subsection}{\numberline {4.1.2}Dokumentacja pól}{7}{subsection.4.1.2}%
+\contentsline {subsubsection}{\numberline {4.1.2.1}buffer}{7}{subsubsection.4.1.2.1}%
+\contentsline {subsubsection}{\numberline {4.1.2.2}head}{7}{subsubsection.4.1.2.2}%
+\contentsline {subsubsection}{\numberline {4.1.2.3}maxlen}{8}{subsubsection.4.1.2.3}%
+\contentsline {subsubsection}{\numberline {4.1.2.4}tail}{8}{subsubsection.4.1.2.4}%
+\contentsline {section}{\numberline {4.2}Dokumentacja struktury controller\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}t}{8}{section.4.2}%
+\contentsline {subsection}{\numberline {4.2.1}Opis szczegółowy}{8}{subsection.4.2.1}%
+\contentsline {subsection}{\numberline {4.2.2}Dokumentacja pól}{8}{subsection.4.2.2}%
+\contentsline {subsubsection}{\numberline {4.2.2.1}json}{8}{subsubsection.4.2.2.1}%
+\contentsline {subsubsection}{\numberline {4.2.2.2}new\_port}{8}{subsubsection.4.2.2.2}%
+\contentsline {subsubsection}{\numberline {4.2.2.3}power}{9}{subsubsection.4.2.2.3}%
+\contentsline {section}{\numberline {4.3}Dokumentacja struktury json\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}mapping\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}t}{9}{section.4.3}%
+\contentsline {section}{\numberline {4.4}Dokumentacja struktury json\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}t}{9}{section.4.4}%
+\contentsline {subsection}{\numberline {4.4.1}Opis szczegółowy}{9}{subsection.4.4.1}%
+\contentsline {subsection}{\numberline {4.4.2}Dokumentacja pól}{10}{subsection.4.4.2}%
+\contentsline {subsubsection}{\numberline {4.4.2.1}counter}{10}{subsubsection.4.4.2.1}%
+\contentsline {subsubsection}{\numberline {4.4.2.2}end\_ptr}{10}{subsubsection.4.4.2.2}%
+\contentsline {subsubsection}{\numberline {4.4.2.3}has\_body}{10}{subsubsection.4.4.2.3}%
+\contentsline {subsubsection}{\numberline {4.4.2.4}i}{10}{subsubsection.4.4.2.4}%
+\contentsline {subsubsection}{\numberline {4.4.2.5}p}{10}{subsubsection.4.4.2.5}%
+\contentsline {subsubsection}{\numberline {4.4.2.6}r}{10}{subsubsection.4.4.2.6}%
+\contentsline {subsubsection}{\numberline {4.4.2.7}str}{10}{subsubsection.4.4.2.7}%
+\contentsline {subsubsection}{\numberline {4.4.2.8}t}{11}{subsubsection.4.4.2.8}%
+\contentsline {section}{\numberline {4.5}Dokumentacja struktury port\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}t}{11}{section.4.5}%
+\contentsline {subsection}{\numberline {4.5.1}Opis szczegółowy}{11}{subsection.4.5.1}%
+\contentsline {subsection}{\numberline {4.5.2}Dokumentacja pól}{11}{subsection.4.5.2}%
+\contentsline {subsubsection}{\numberline {4.5.2.1}dir}{11}{subsubsection.4.5.2.1}%
+\contentsline {subsubsection}{\numberline {4.5.2.2}port}{11}{subsubsection.4.5.2.2}%
+\contentsline {subsubsection}{\numberline {4.5.2.3}position}{11}{subsubsection.4.5.2.3}%
+\contentsline {subsubsection}{\numberline {4.5.2.4}val}{11}{subsubsection.4.5.2.4}%
+\contentsline {chapter}{\numberline {5}Dokumentacja plików}{13}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Dokumentacja pliku controller.\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}c}{13}{section.5.1}%
+\contentsline {subsection}{\numberline {5.1.1}Opis szczegółowy}{14}{subsection.5.1.1}%
+\contentsline {subsection}{\numberline {5.1.2}Dokumentacja funkcji}{14}{subsection.5.1.2}%
+\contentsline {subsubsection}{\numberline {5.1.2.1}controller\_process()}{14}{subsubsection.5.1.2.1}%
+\contentsline {subsubsection}{\numberline {5.1.2.2}json\_clear()}{14}{subsubsection.5.1.2.2}%
+\contentsline {subsubsection}{\numberline {5.1.2.3}json\_init()}{14}{subsubsection.5.1.2.3}%
+\contentsline {subsubsection}{\numberline {5.1.2.4}json\_push\_char()}{15}{subsubsection.5.1.2.4}%
+\contentsline {subsubsection}{\numberline {5.1.2.5}json\_ready()}{15}{subsubsection.5.1.2.5}%
+\contentsline {section}{\numberline {5.2}Dokumentacja pliku controller.\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}h}{15}{section.5.2}%
+\contentsline {subsection}{\numberline {5.2.1}Opis szczegółowy}{16}{subsection.5.2.1}%
+\contentsline {subsection}{\numberline {5.2.2}Dokumentacja funkcji}{17}{subsection.5.2.2}%
+\contentsline {subsubsection}{\numberline {5.2.2.1}controller\_process()}{17}{subsubsection.5.2.2.1}%
+\contentsline {subsubsection}{\numberline {5.2.2.2}json\_clear()}{17}{subsubsection.5.2.2.2}%
+\contentsline {subsubsection}{\numberline {5.2.2.3}json\_init()}{17}{subsubsection.5.2.2.3}%
+\contentsline {subsubsection}{\numberline {5.2.2.4}json\_push\_char()}{18}{subsubsection.5.2.2.4}%
+\contentsline {subsubsection}{\numberline {5.2.2.5}json\_ready()}{18}{subsubsection.5.2.2.5}%
+\contentsline {section}{\numberline {5.3}controller.\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}h}{18}{section.5.3}%
+\contentsline {section}{\numberline {5.4}Dokumentacja pliku main.\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}c}{19}{section.5.4}%
+\contentsline {subsection}{\numberline {5.4.1}Opis szczegółowy}{20}{subsection.5.4.1}%
+\contentsline {subsection}{\numberline {5.4.2}Dokumentacja funkcji}{21}{subsection.5.4.2}%
+\contentsline {subsubsection}{\numberline {5.4.2.1}circ\_buff\_pop()}{21}{subsubsection.5.4.2.1}%
+\contentsline {subsubsection}{\numberline {5.4.2.2}circ\_buff\_push()}{21}{subsubsection.5.4.2.2}%
+\contentsline {subsubsection}{\numberline {5.4.2.3}hasNext()}{21}{subsubsection.5.4.2.3}%
+\contentsline {subsubsection}{\numberline {5.4.2.4}ISR()\hspace {0.1cm}{\footnotesize \ttfamily [1/2]}}{22}{subsubsection.5.4.2.4}%
+\contentsline {subsubsection}{\numberline {5.4.2.5}ISR()\hspace {0.1cm}{\footnotesize \ttfamily [2/2]}}{22}{subsubsection.5.4.2.5}%
+\contentsline {subsubsection}{\numberline {5.4.2.6}main()}{22}{subsubsection.5.4.2.6}%
+\contentsline {subsubsection}{\numberline {5.4.2.7}serial\_init()}{22}{subsubsection.5.4.2.7}%
+\contentsline {section}{\numberline {5.5}Dokumentacja pliku model.\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}c}{23}{section.5.5}%
+\contentsline {subsection}{\numberline {5.5.1}Opis szczegółowy}{23}{subsection.5.5.1}%
+\contentsline {subsection}{\numberline {5.5.2}Dokumentacja funkcji}{23}{subsection.5.5.2}%
+\contentsline {subsubsection}{\numberline {5.5.2.1}model\_get\_pin()}{23}{subsubsection.5.5.2.1}%
+\contentsline {subsubsection}{\numberline {5.5.2.2}model\_init()}{24}{subsubsection.5.5.2.2}%
+\contentsline {subsubsection}{\numberline {5.5.2.3}model\_update\_and\_persist\_pin()}{24}{subsubsection.5.5.2.3}%
+\contentsline {subsubsection}{\numberline {5.5.2.4}model\_update\_pin()}{24}{subsubsection.5.5.2.4}%
+\contentsline {section}{\numberline {5.6}Dokumentacja pliku model.\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}h}{25}{section.5.6}%
+\contentsline {subsection}{\numberline {5.6.1}Opis szczegółowy}{25}{subsection.5.6.1}%
+\contentsline {subsection}{\numberline {5.6.2}Dokumentacja definicji typów}{25}{subsection.5.6.2}%
+\contentsline {subsubsection}{\numberline {5.6.2.1}model\_observer\_t}{25}{subsubsection.5.6.2.1}%
+\contentsline {subsection}{\numberline {5.6.3}Dokumentacja funkcji}{26}{subsection.5.6.3}%
+\contentsline {subsubsection}{\numberline {5.6.3.1}model\_get\_pin()}{26}{subsubsection.5.6.3.1}%
+\contentsline {subsubsection}{\numberline {5.6.3.2}model\_init()}{26}{subsubsection.5.6.3.2}%
+\contentsline {subsubsection}{\numberline {5.6.3.3}model\_update\_and\_persist\_pin()}{26}{subsubsection.5.6.3.3}%
+\contentsline {subsubsection}{\numberline {5.6.3.4}model\_update\_pin()}{27}{subsubsection.5.6.3.4}%
+\contentsline {section}{\numberline {5.7}model.\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}h}{27}{section.5.7}%
+\contentsline {section}{\numberline {5.8}Dokumentacja pliku view.\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}c}{28}{section.5.8}%
+\contentsline {subsection}{\numberline {5.8.1}Opis szczegółowy}{28}{subsection.5.8.1}%
+\contentsline {subsection}{\numberline {5.8.2}Dokumentacja funkcji}{28}{subsection.5.8.2}%
+\contentsline {subsubsection}{\numberline {5.8.2.1}println()}{28}{subsubsection.5.8.2.1}%
+\contentsline {subsubsection}{\numberline {5.8.2.2}transmit\_char()}{29}{subsubsection.5.8.2.2}%
+\contentsline {subsubsection}{\numberline {5.8.2.3}transmit\_cstr()}{29}{subsubsection.5.8.2.3}%
+\contentsline {subsubsection}{\numberline {5.8.2.4}view\_render\_pin()}{29}{subsubsection.5.8.2.4}%
+\contentsline {section}{\numberline {5.9}Dokumentacja pliku view.\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}h}{30}{section.5.9}%
+\contentsline {subsection}{\numberline {5.9.1}Opis szczegółowy}{30}{subsection.5.9.1}%
+\contentsline {subsection}{\numberline {5.9.2}Dokumentacja funkcji}{30}{subsection.5.9.2}%
+\contentsline {subsubsection}{\numberline {5.9.2.1}println()}{30}{subsubsection.5.9.2.1}%
+\contentsline {subsubsection}{\numberline {5.9.2.2}transmit\_char()}{31}{subsubsection.5.9.2.2}%
+\contentsline {subsubsection}{\numberline {5.9.2.3}transmit\_cstr()}{31}{subsubsection.5.9.2.3}%
+\contentsline {subsubsection}{\numberline {5.9.2.4}view\_render\_pin()}{31}{subsubsection.5.9.2.4}%
+\contentsline {section}{\numberline {5.10}view.\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}h}{32}{section.5.10}%
+\contentsline {chapter}{Skorowidz}{33}{section*.26}%

@@ -1,0 +1,66 @@
+\doxysection{controller.\+h}
+\hypertarget{controller_8h_source}{}\label{controller_8h_source}\mbox{\hyperlink{controller_8h}{Idź do dokumentacji tego pliku.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#ifndef\ CONTROLLER\_H}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#define\ CONTROLLER\_H}}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#define\ JSMN\_HEADER}}
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#include\ "{}jsmn.h"{}}}
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#undef\ JSMN\_HEADER}}
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#include\ <string.h>}}
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#include\ <avr/io.h>}}
+\DoxyCodeLine{00016\ \textcolor{preprocessor}{\#include\ <stdlib.h>}}
+\DoxyCodeLine{00017\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{model_8h}{model.h}}"{}}}
+\DoxyCodeLine{00018\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{view_8h}{view.h}}"{}}}
+\DoxyCodeLine{00019\ \textcolor{preprocessor}{\#define\ JSON\_SIZE\ 128}}
+\DoxyCodeLine{00020\ \textcolor{preprocessor}{\#define\ JSON\_TOO\_LONG\ 2}}
+\DoxyCodeLine{00021\ \textcolor{preprocessor}{\#define\ CHAR\_ZERO\ 48}}
+\DoxyCodeLine{00022\ \textcolor{preprocessor}{\#define\ CHAR\_ONE\ 49}}
+\DoxyCodeLine{00023\ \textcolor{preprocessor}{\#define\ CHAR\_NINE\ 57\ }}
+\DoxyCodeLine{00024\ }
+\DoxyCodeLine{00025\ }
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00027\ \textcolor{preprocessor}{\#ifdef\ \ \_\_cplusplus}}
+\DoxyCodeLine{00028\ \textcolor{keyword}{extern}\ \textcolor{stringliteral}{"{}C"{}}\ \{}
+\DoxyCodeLine{00029\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00030\ \textcolor{comment}{//-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/JSON:\ STRUKTURA-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00031\ \ \ \ \ }
+\DoxyCodeLine{00035\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{00036\ \ \ \ \ \textcolor{keywordtype}{char}\ str\ [JSON\_SIZE];\ }
+\DoxyCodeLine{00037\ \ \ \ \ \textcolor{keywordtype}{char}\ *\ \mbox{\hyperlink{structjson__t_a0ccaebb8b504636042cd282de0f5e44f}{end\_ptr}};\ \ \ \ \ \ \ }
+\DoxyCodeLine{00038\ \ \ \ \ \textcolor{keywordtype}{char}\ \mbox{\hyperlink{structjson__t_a1dd0815fb1bf3575a4571e1d727d5977}{counter}};\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00039\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structjson__t_a64049d22eba8ad8002ccc40f43533160}{i}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00040\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structjson__t_a2e1c33178c209f5c4f8a53358bf4fc2c}{r}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00041\ \ \ \ \ \textcolor{keywordtype}{char}\ \mbox{\hyperlink{structjson__t_a84a2d485ba80d9c04ef76294aee2f197}{has\_body}};\ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00042\ \ \ \ \ jsmn\_parser\ \mbox{\hyperlink{structjson__t_a3d04ad21a4f95422fc54b2beca71f4d8}{p}};\ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00043\ \ \ \ \ jsmntok\_t\ t[32];\ \ \ \ \ \ }
+\DoxyCodeLine{00044\ \}\mbox{\hyperlink{structjson__t}{json\_t}};}
+\DoxyCodeLine{00045\ }
+\DoxyCodeLine{00049\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct}\{}
+\DoxyCodeLine{00050\ \ \ \ \ \mbox{\hyperlink{structjson__t}{json\_t}}\ \mbox{\hyperlink{structcontroller__t_ae246fe2b68cd5a1e143d81e626cc3009}{json}};\ \ \ \ \ }
+\DoxyCodeLine{00051\ \ \ \ \ \mbox{\hyperlink{structport__t}{port\_t}}\ \mbox{\hyperlink{structcontroller__t_ad74c68dbaf5d95cee976bd84bd5cf1ef}{new\_port}};\ }
+\DoxyCodeLine{00052\ \ \ \ \ \textcolor{keywordtype}{wchar\_t}\ \mbox{\hyperlink{structcontroller__t_a70a2c1fef4fbe66c1f6802e8ea12fd32}{power}};\ \ \ }
+\DoxyCodeLine{00053\ \}\mbox{\hyperlink{structcontroller__t}{controller\_t}};}
+\DoxyCodeLine{00054\ }
+\DoxyCodeLine{00063\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{controller_8h_a4a8dde2795d5ef486cf6ac3f4188d38d}{json\_init}}(\mbox{\hyperlink{structjson__t}{json\_t}}\ *\ json);}
+\DoxyCodeLine{00064\ }
+\DoxyCodeLine{00073\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{controller_8h_a3df24fbff9b38ca8883de8f62b546eb5}{json\_clear}}(\mbox{\hyperlink{structjson__t}{json\_t}}\ *\ json);}
+\DoxyCodeLine{00074\ }
+\DoxyCodeLine{00087\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{controller_8h_a355b77f23c3fac444dae01316ab480b5}{json\_push\_char}}(\mbox{\hyperlink{structjson__t}{json\_t}}\ *\ json,\textcolor{keywordtype}{char}\ c);}
+\DoxyCodeLine{00088\ }
+\DoxyCodeLine{00098\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{controller_8h_aced079770fcb21a4ede4c14c71c6c4cb}{json\_ready}}(\mbox{\hyperlink{structjson__t}{json\_t}}\ *\ json);}
+\DoxyCodeLine{00099\ }
+\DoxyCodeLine{00109\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{controller_8h_a5e31ee24fd62c18e458a708c29a7ee96}{controller\_process}}(\mbox{\hyperlink{structcontroller__t}{controller\_t}}\ *\ controller\ );}
+\DoxyCodeLine{00110\ }
+\DoxyCodeLine{00111\ }
+\DoxyCodeLine{00112\ \mbox{\hyperlink{structjson__t}{json\_t}}\ json;\textcolor{comment}{//taki\ niby\ singleton}}
+\DoxyCodeLine{00113\ }
+\DoxyCodeLine{00114\ }
+\DoxyCodeLine{00115\ \textcolor{preprocessor}{\#ifdef\ \ \_\_cplusplus}}
+\DoxyCodeLine{00116\ \}}
+\DoxyCodeLine{00117\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00118\ }
+\DoxyCodeLine{00119\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{/*\ CONTROLLER\_H\ */}\textcolor{preprocessor}{}}
+
+\end{DoxyCode}

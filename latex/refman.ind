@@ -1,0 +1,199 @@
+\begin{theindex}
+
+  \item {buffer}
+    \subitem {circ\_buff\_t}, \hyperpage{7}
+
+  \indexspace
+
+  \item {circ\_buff\_pop}
+    \subitem {main.c}, \hyperpage{21}
+  \item {circ\_buff\_push}
+    \subitem {main.c}, \hyperpage{21}
+  \item {circ\_buff\_t}, \hyperpage{7}
+    \subitem {buffer}, \hyperpage{7}
+    \subitem {head}, \hyperpage{7}
+    \subitem {maxlen}, \hyperpage{7}
+    \subitem {tail}, \hyperpage{8}
+  \item {controller.c}, \hyperpage{13}
+    \subitem {controller\_process}, \hyperpage{14}
+    \subitem {json\_clear}, \hyperpage{14}
+    \subitem {json\_init}, \hyperpage{14}
+    \subitem {json\_push\_char}, \hyperpage{15}
+    \subitem {json\_ready}, \hyperpage{15}
+  \item {controller.h}, \hyperpage{15}
+    \subitem {controller\_process}, \hyperpage{17}
+    \subitem {json\_clear}, \hyperpage{17}
+    \subitem {json\_init}, \hyperpage{17}
+    \subitem {json\_push\_char}, \hyperpage{17}
+    \subitem {json\_ready}, \hyperpage{18}
+  \item {controller\_process}
+    \subitem {controller.c}, \hyperpage{14}
+    \subitem {controller.h}, \hyperpage{17}
+  \item {controller\_t}, \hyperpage{8}
+    \subitem {json}, \hyperpage{8}
+    \subitem {new\_port}, \hyperpage{8}
+    \subitem {power}, \hyperpage{8}
+  \item {counter}
+    \subitem {json\_t}, \hyperpage{10}
+
+  \indexspace
+
+  \item {dir}
+    \subitem {port\_t}, \hyperpage{11}
+
+  \indexspace
+
+  \item {end\_ptr}
+    \subitem {json\_t}, \hyperpage{10}
+
+  \indexspace
+
+  \item {has\_body}
+    \subitem {json\_t}, \hyperpage{10}
+  \item {hasNext}
+    \subitem {main.c}, \hyperpage{21}
+  \item {head}
+    \subitem {circ\_buff\_t}, \hyperpage{7}
+
+  \indexspace
+
+  \item {i}
+    \subitem {json\_t}, \hyperpage{10}
+  \item {ISR}
+    \subitem {main.c}, \hyperpage{22}
+
+  \indexspace
+
+  \item {json}
+    \subitem {controller\_t}, \hyperpage{8}
+  \item {json\_clear}
+    \subitem {controller.c}, \hyperpage{14}
+    \subitem {controller.h}, \hyperpage{17}
+  \item {json\_init}
+    \subitem {controller.c}, \hyperpage{14}
+    \subitem {controller.h}, \hyperpage{17}
+  \item {json\_mapping\_t}, \hyperpage{9}
+  \item {json\_push\_char}
+    \subitem {controller.c}, \hyperpage{15}
+    \subitem {controller.h}, \hyperpage{17}
+  \item {json\_ready}
+    \subitem {controller.c}, \hyperpage{15}
+    \subitem {controller.h}, \hyperpage{18}
+  \item {json\_t}, \hyperpage{9}
+    \subitem {counter}, \hyperpage{10}
+    \subitem {end\_ptr}, \hyperpage{10}
+    \subitem {has\_body}, \hyperpage{10}
+    \subitem {i}, \hyperpage{10}
+    \subitem {p}, \hyperpage{10}
+    \subitem {r}, \hyperpage{10}
+    \subitem {str}, \hyperpage{10}
+    \subitem {t}, \hyperpage{10}
+
+  \indexspace
+
+  \item {main}
+    \subitem {main.c}, \hyperpage{22}
+  \item {main.c}, \hyperpage{19}
+    \subitem {circ\_buff\_pop}, \hyperpage{21}
+    \subitem {circ\_buff\_push}, \hyperpage{21}
+    \subitem {hasNext}, \hyperpage{21}
+    \subitem {ISR}, \hyperpage{22}
+    \subitem {main}, \hyperpage{22}
+    \subitem {serial\_init}, \hyperpage{22}
+  \item {maxlen}
+    \subitem {circ\_buff\_t}, \hyperpage{7}
+  \item {model.c}, \hyperpage{23}
+    \subitem {model\_get\_pin}, \hyperpage{23}
+    \subitem {model\_init}, \hyperpage{24}
+    \subitem {model\_update\_and\_persist\_pin}, \hyperpage{24}
+    \subitem {model\_update\_pin}, \hyperpage{24}
+  \item {model.h}, \hyperpage{25}
+    \subitem {model\_get\_pin}, \hyperpage{26}
+    \subitem {model\_init}, \hyperpage{26}
+    \subitem {model\_observer\_t}, \hyperpage{25}
+    \subitem {model\_update\_and\_persist\_pin}, \hyperpage{26}
+    \subitem {model\_update\_pin}, \hyperpage{27}
+  \item {model\_get\_pin}
+    \subitem {model.c}, \hyperpage{23}
+    \subitem {model.h}, \hyperpage{26}
+  \item {model\_init}
+    \subitem {model.c}, \hyperpage{24}
+    \subitem {model.h}, \hyperpage{26}
+  \item {model\_observer\_t}
+    \subitem {model.h}, \hyperpage{25}
+  \item {model\_update\_and\_persist\_pin}
+    \subitem {model.c}, \hyperpage{24}
+    \subitem {model.h}, \hyperpage{26}
+  \item {model\_update\_pin}
+    \subitem {model.c}, \hyperpage{24}
+    \subitem {model.h}, \hyperpage{27}
+
+  \indexspace
+
+  \item {new\_port}
+    \subitem {controller\_t}, \hyperpage{8}
+
+  \indexspace
+
+  \item {p}
+    \subitem {json\_t}, \hyperpage{10}
+  \item {port}
+    \subitem {port\_t}, \hyperpage{11}
+  \item {port\_t}, \hyperpage{11}
+    \subitem {dir}, \hyperpage{11}
+    \subitem {port}, \hyperpage{11}
+    \subitem {position}, \hyperpage{11}
+    \subitem {val}, \hyperpage{11}
+  \item {position}
+    \subitem {port\_t}, \hyperpage{11}
+  \item {power}
+    \subitem {controller\_t}, \hyperpage{8}
+  \item {println}
+    \subitem {view.c}, \hyperpage{28}
+    \subitem {view.h}, \hyperpage{30}
+
+  \indexspace
+
+  \item {r}
+    \subitem {json\_t}, \hyperpage{10}
+
+  \indexspace
+
+  \item {serial-\/atmega-\/json}, \hyperpage{1}
+  \item {serial\_init}
+    \subitem {main.c}, \hyperpage{22}
+  \item {str}
+    \subitem {json\_t}, \hyperpage{10}
+
+  \indexspace
+
+  \item {t}
+    \subitem {json\_t}, \hyperpage{10}
+  \item {tail}
+    \subitem {circ\_buff\_t}, \hyperpage{8}
+  \item {transmit\_char}
+    \subitem {view.c}, \hyperpage{29}
+    \subitem {view.h}, \hyperpage{31}
+  \item {transmit\_cstr}
+    \subitem {view.c}, \hyperpage{29}
+    \subitem {view.h}, \hyperpage{31}
+
+  \indexspace
+
+  \item {val}
+    \subitem {port\_t}, \hyperpage{11}
+  \item {view.c}, \hyperpage{28}
+    \subitem {println}, \hyperpage{28}
+    \subitem {transmit\_char}, \hyperpage{29}
+    \subitem {transmit\_cstr}, \hyperpage{29}
+    \subitem {view\_render\_pin}, \hyperpage{29}
+  \item {view.h}, \hyperpage{30}
+    \subitem {println}, \hyperpage{30}
+    \subitem {transmit\_char}, \hyperpage{31}
+    \subitem {transmit\_cstr}, \hyperpage{31}
+    \subitem {view\_render\_pin}, \hyperpage{31}
+  \item {view\_render\_pin}
+    \subitem {view.c}, \hyperpage{29}
+    \subitem {view.h}, \hyperpage{31}
+
+\end{theindex}
