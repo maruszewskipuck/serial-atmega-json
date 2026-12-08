@@ -4,7 +4,6 @@
  * @author Paw
  * @date 21 października 2026
  */
-#define TEST
 #define F_CPU 3686400UL
 #include <xc.h>
 #include <avr/interrupt.h>
@@ -17,16 +16,10 @@
 #include "view.h"
 #include "usart.h"
 
-
-
 #define USART_BAUDRATE 9600 //zaczynamy z najmniejszą możliwą prędkością transmisji
 #define BAUD_PRESCALE (((F_CPU / (USART_BAUDRATE * 16UL))) - 1) //wyliczanie parametru UBRR
-#define END_CHARACTER 13
-
 
 volatile char events = 0;
-#define MAX_PORTS 8
-#define PULLUP_MODE 0
 #define RX_BUFFER_READY 0
 #define RX_BUFFER_OVERFLOW_FLAG 1
 
@@ -192,11 +185,10 @@ void clock_init(void)
  */
 void serial_init(unsigned short ubrr){//sztywna konfiguracja  
     (void)ubrr;
-    //UBRRH = BAUD_PRESCALE >> 8;
-    UBRRL = BAUD_PRESCALE;
-    UCSRB |= (_BV(RXEN)|_BV(TXEN)); //włączanie komunikacji szeregowej
-    UCSRB |= (_BV(RXCIE)/*|_BV(TXCIE)*/);//włączanie przerwań gotowości
-    UCSRC |= (_BV(URSEL)|_BV(UCSZ0)|_BV(UCSZ1)); //ustawienie transmisji 8 bitów
+    UBRRH = (uint8_t)(BAUD_PRESCALE >> 8);
+    UBRRL = (uint8_t)BAUD_PRESCALE;
+    UCSRB = _BV(RXEN) | _BV(TXEN) | _BV(RXCIE); //włączanie komunikacji szeregowej i przerwania RX
+    UCSRC = _BV(URSEL) | _BV(UCSZ0) | _BV(UCSZ1); //ustawienie transmisji 8N1 (bez RMW na współdzielonym UBRRH/UCSRC)
 }
 /**
  * @brief Procedura obsługi przerwania przepełnienia licznika Timer1.
@@ -218,8 +210,8 @@ ISR (TIMER1_OVF_vect)
  */
 ISR(USART_RXC_vect){
     char data = UDR;
-    if(data == 0)        //przyjęto, że znak '\0' oznacza koniec transmisji
-        events |= _BV(RX_BUFFER_READY);
+    if(data == 0)        //ignoruj bajty NUL, aby nie przerywały łańcucha JSON w buforze
+        return;
     if(rx_buffer.buffer == NULL || rx_buffer.maxlen == 0){
         return;
     }
@@ -244,17 +236,6 @@ ISR(USART_RXC_vect){
     rx_buffer.head = next;
 }
 
-//TODO ALL
-/*
-short receive_cstr(const char* str, size_t sz){
-    short i = 0;
-    char next;
-    for(i;i++;i<sz){
-       if(circ_buff_pop(rx_buffer,&next))
-    }
-}
-  */
-
 /**
  * @brief Główna funkcja programu.
  *
@@ -268,9 +249,7 @@ short receive_cstr(const char* str, size_t sz){
 int main(){
     serial_init(BAUD_PRESCALE);
     model_init(view_render_pin);
-    memset(&cr, 0, sizeof(cr));
     json_init(&cr.json);
-    //clock_init();
     sei();
     
     while(true){

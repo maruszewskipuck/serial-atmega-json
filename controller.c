@@ -6,50 +6,8 @@
 #include "jsmn.h"
 #include "controller.h"
 
-
-typedef struct{
-    char* key;
-    char* value;
-    
-}json_mapping_t;
-
-
-
-
-enum request{
-    CONTROLLER_UPDATE_PORT = 0
-};
-
-enum mapping{
-    MAPPING_UNDEFINED = 0,
-    MAPPING_STRING =    1,
-    MAPPING_INT =       2,
-    MAPPING_CHARACTER = 3
-};
-
 json_t json={};//taki niby singleton
 //------------------------------JSON: DEKLARACJE FUNKCJI------------------------
-
-static int json_end_ptr_valid(const json_t *json){
-    if(json == NULL || json->end_ptr == NULL){
-        return 0;
-    }
-    uintptr_t ptr = (uintptr_t)json->end_ptr;
-    uintptr_t start = (uintptr_t)json->str;
-    uintptr_t limit = (uintptr_t)(json->str + (JSON_SIZE - 1));
-    return (ptr >= start && ptr <= limit);
-}
-
-static size_t json_str_bounded_len(const char *str, size_t max_len){
-    size_t len = 0;
-    if(str == NULL){
-        return 0;
-    }
-    while(len < max_len && str[len] != '\0'){
-        len++;
-    }
-    return len;
-}
 
 void json_init(json_t * json){
     if(json == NULL){
@@ -60,39 +18,41 @@ void json_init(json_t * json){
     json->end_ptr = json->str;
 }
 
-
-
-
 int json_push_char(json_t * json,char c){
     if(json == NULL){
         return 1;
     }
-    if(!json_end_ptr_valid(json)){
+    if(c == '\0'){
+        return 0;
+    }
+    uintptr_t ptr = (uintptr_t)json->end_ptr;
+    uintptr_t start = (uintptr_t)json->str;
+    if(json->end_ptr == NULL || ptr < start || ptr > start + (JSON_SIZE - 1)){
         json_init(json);
     }
+
     size_t idx = (size_t)(json->end_ptr - json->str);
-    if(idx < (JSON_SIZE - 1)){
-        json->str[idx] = c;
-        json->str[idx + 1] = '\0';
-        if(c == '{'){
-            if((unsigned char)json->counter < 255U){
-                json->counter++;
-            }
-            json->has_body = 1;
-        }
-        else if(c == '}'){
-            if(json->counter > 0){
-                json->counter--;
-            }
-        }
-        json->end_ptr = &json->str[idx + 1];
-        return 0;
-    }else{
-        println("e: data too long");
+    if(idx >= (JSON_SIZE - 1)){
+        println(LOG_ERR_TOO_LONG);
         json_clear(json);
         return 1;
     }
 
+    json->str[idx] = c;
+    json->str[idx + 1] = '\0';
+    if(c == '{'){//liczymy zagnieżdżenie obiektów JSON
+        if((unsigned char)json->counter < 255U){
+            json->counter++;
+        }
+        json->has_body = 1;
+    }
+    else if(c == '}'){
+        if(json->counter > 0){
+            json->counter--;
+        }
+    }
+    json->end_ptr = &json->str[idx + 1];
+    return 0;
 }
 /**
  * @brief Porównuje token łańcuchowy JSMN z podanym wzorcowym napisem.
@@ -197,19 +157,19 @@ static int controller_parse_json(controller_t * cr ){
   }
 
   cr->json.str[JSON_SIZE - 1] = '\0';
-  size_t json_len = json_str_bounded_len(cr->json.str, JSON_SIZE - 1);
+  size_t json_len = strlen(cr->json.str);
   jsmn_init(&cr->json.p);
 
   cr->json.r = jsmn_parse(&cr->json.p, cr->json.str, json_len, cr->json.t,
                  JSON_MAX_TOKENS);
   if (cr->json.r < 0 || cr->json.r > JSON_MAX_TOKENS) {
-    println("Failed to parse JSON:");
+    println(LOG_ERR_JSON);
     return 0;
   }
 
   /* Assume the top-level element is an object */
   if (cr->json.r < 1 || cr->json.t[0].type != JSMN_OBJECT) {
-    println("Object expected");
+    println(LOG_ERR_NOT_OBJ);
     return 0;
   }
   
@@ -218,7 +178,7 @@ static int controller_parse_json(controller_t * cr ){
     char value_char = 0;
     if (jsoneq(cr->json.str, json_len, &cr->json.t[i], "port") == 0) {
         if(!json_extract_single_char(cr, i, json_len, &value_char)){
-            println("{\"e\":\"port.badlen\"");
+            println(LOG_ERR_PORT_LEN);
             return 0;
         }
         cr->new_port.port = value_char;
@@ -227,7 +187,7 @@ static int controller_parse_json(controller_t * cr ){
     }
     if (jsoneq(cr->json.str, json_len, &cr->json.t[i], "dir") == 0) {
         if(!json_extract_single_char(cr, i, json_len, &value_char)){//sprawdzamy następny tag
-            println("{\"e\":\"dir.badlen\"");
+            println(LOG_ERR_DIR_LEN);
             return 0;
         }
         cr->new_port.dir = value_char;
@@ -235,7 +195,7 @@ static int controller_parse_json(controller_t * cr ){
             cr->new_port.dir-=CHAR_ZERO;//przekształcenie z literalnego na numeryczne
         }
         else{
-            println("{\"e\":\"dir.not0-1\"");
+            println(LOG_ERR_DIR_RANGE);
             return 0;
         }
       i++;
@@ -243,7 +203,7 @@ static int controller_parse_json(controller_t * cr ){
     }
     if (jsoneq(cr->json.str, json_len, &cr->json.t[i], "val") == 0) {//val
         if(!json_extract_single_char(cr, i, json_len, &value_char)){
-            println("{\"e\":\"val.badlen\"");
+            println(LOG_ERR_VAL_LEN);
             return 0;
         }
         cr->new_port.val = value_char;
@@ -251,7 +211,7 @@ static int controller_parse_json(controller_t * cr ){
             cr->new_port.val-=CHAR_ZERO;//przekształcenie z literalnego na numeryczne
         }
         else{
-            println("{\"e\":\"val.not0-1\"");
+            println(LOG_ERR_VAL_RANGE);
             return 0;
         }
       i++;
@@ -259,7 +219,7 @@ static int controller_parse_json(controller_t * cr ){
     }
     if (jsoneq(cr->json.str, json_len, &cr->json.t[i], "pos") == 0) {
         if(!json_extract_single_char(cr, i, json_len, &value_char)){//i sprawdził program następny tag, bo wiedział, że było to dobre
-            println("{\"e\":\"pos.badlen\"");
+            println(LOG_ERR_POS_LEN);
             return 0;
         }
         cr->new_port.position = value_char;
@@ -267,7 +227,7 @@ static int controller_parse_json(controller_t * cr ){
             cr->new_port.position-=CHAR_ZERO;//przekształcenie z literalnego na numeryczne
         }
         else{//poza zakresem
-            println("{\"e\":\"pos.not0-7\"");
+            println(LOG_ERR_POS_RANGE);
             return 0;
         }
       i++;
@@ -275,7 +235,7 @@ static int controller_parse_json(controller_t * cr ){
     }
     
   }
-  println("JSMN dziala!!!");
+  println(LOG_OK);
   return 1;
   
 }
@@ -288,7 +248,7 @@ void controller_process(controller_t * controller){//pojedynczy cykl kontrolera
     controller->power = 0;
     if(controller_parse_json(controller)){
         if(model_update_pin(&(controller->new_port)) != 0)
-            println("\"e:process\"");
+            println(LOG_ERR_PROCESS);
     }
     //TODO POWER  
     json_clear(&controller->json);

@@ -55,7 +55,7 @@ class SerialJsonServiceTests(unittest.TestCase):
             service.serialize_payload({"port": "A", "dir": "1", "val": "1", "pos": "0"})
 
     def test_send_json_file_single_object_and_reads_reply(self) -> None:
-        fake = FakeSerial(responses=[b"JSMN dziala!!!\r\n"])
+        fake = FakeSerial(responses=[b"!K\r\n"])
         service = SerialJsonService(serial_factory=lambda **kw: fake)
 
         with tempfile.TemporaryDirectory() as tmp:
@@ -70,7 +70,7 @@ class SerialJsonServiceTests(unittest.TestCase):
         self.assertEqual(
             bytes(fake.written), b'{"port":"A","dir":"1","val":"1","pos":"0"}'
         )
-        self.assertEqual(results[0].responses, ["JSMN dziala!!!"])
+        self.assertEqual(results[0].responses, ["!K"])
         self.assertTrue(fake.reset_called)
         self.assertTrue(fake.closed)
 

@@ -11,8 +11,9 @@
 #include "view.h"
 
 static void feed_json(controller_t *cr, const char *payload) {
-    while (*payload) {
-        json_push_char(&cr->json, *payload++);
+    const uint8_t *p = (const uint8_t *)payload;
+    while (*p != 0U) {
+        json_push_char(&cr->json, (char)*p++);
     }
     if (json_ready(&cr->json)) {
         controller_process(cr);

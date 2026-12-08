@@ -10,8 +10,8 @@ TEST_CASE(test_transmit_char_writes_udr_when_udre_ready) {
     avr_io_mock_reset();
     UCSRA = (uint8_t)_BV(UDRE);
 
-    transmit_char('Z');
-    ASSERT_EQ_UINT((uint8_t)'Z', UDR);
+    transmit_char((char)(uint8_t)'Z');
+    ASSERT_EQ_U8((uint8_t)'Z', UDR);
 }
 
 TEST_CASE(test_transmit_cstr_handles_empty_and_non_empty_strings) {
@@ -20,10 +20,10 @@ TEST_CASE(test_transmit_cstr_handles_empty_and_non_empty_strings) {
     UDR = 0xAAU;
 
     transmit_cstr("");
-    ASSERT_EQ_UINT(0xAAU, UDR);
+    ASSERT_EQ_U8(0xAAU, UDR);
 
     transmit_cstr("OK");
-    ASSERT_EQ_UINT((uint8_t)'K', UDR);
+    ASSERT_EQ_U8((uint8_t)'K', UDR);
 }
 
 TEST_CASE(test_println_terminates_with_crlf) {
@@ -31,7 +31,7 @@ TEST_CASE(test_println_terminates_with_crlf) {
     UCSRA = (uint8_t)_BV(UDRE);
 
     println("hello");
-    ASSERT_EQ_UINT((uint8_t)'\n', UDR);
+    ASSERT_EQ_U8((uint8_t)'\n', UDR);
 }
 
 TEST_CASE(test_usart_ignores_null_strings) {
@@ -41,7 +41,7 @@ TEST_CASE(test_usart_ignores_null_strings) {
 
     transmit_cstr(NULL);
     println(NULL);
-    ASSERT_EQ_UINT(0x55U, UDR);
+    ASSERT_EQ_U8(0x55U, UDR);
 }
 
 int main(void) {

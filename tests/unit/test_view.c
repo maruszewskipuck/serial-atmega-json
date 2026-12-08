@@ -26,29 +26,29 @@ TEST_CASE(test_view_port_a_input_reads_pina) {
     DDRA = 0xFFU;
     PINA = (uint8_t)_BV(4);
 
-    port_t in_high = {.port = 'A', .position = 4, .dir = 0, .val = 0};
+    port_t in_high = {.port = (char)(uint8_t)'A', .position = 4, .dir = 0, .val = 0};
     ASSERT_EQ_INT(0, view_render_pin(&in_high));
-    ASSERT_EQ_UINT(0xFFU & ~_BV(4), DDRA);
-    ASSERT_EQ_CHAR(1, in_high.val);
+    ASSERT_EQ_U8((uint8_t)(0xFFU & ~_BV(4)), DDRA);
+    ASSERT_EQ_U8(1U, in_high.val);
 
-    port_t in_low = {.port = 'A', .position = 2, .dir = 0, .val = 1};
+    port_t in_low = {.port = (char)(uint8_t)'A', .position = 2, .dir = 0, .val = 1};
     ASSERT_EQ_INT(0, view_render_pin(&in_low));
-    ASSERT_EQ_CHAR(0, in_low.val);
+    ASSERT_EQ_U8(0U, in_low.val);
 }
 
 TEST_CASE(test_view_port_b_output_and_input) {
     avr_io_mock_reset();
 
-    port_t out = {.port = 'B', .position = 7, .dir = 1, .val = 1};
+    port_t out = {.port = (char)(uint8_t)'B', .position = 7, .dir = 1, .val = 1};
     ASSERT_EQ_INT(0, view_render_pin(&out));
-    ASSERT_EQ_UINT(_BV(7), DDRB);
-    ASSERT_EQ_UINT(_BV(7), PORTB);
+    ASSERT_EQ_U8((uint8_t)_BV(7), DDRB);
+    ASSERT_EQ_U8((uint8_t)_BV(7), PORTB);
 
     PINB = (uint8_t)_BV(2);
-    port_t in = {.port = 'B', .position = 2, .dir = 0, .val = 0};
+    port_t in = {.port = (char)(uint8_t)'B', .position = 2, .dir = 0, .val = 0};
     ASSERT_EQ_INT(0, view_render_pin(&in));
-    ASSERT_EQ_UINT(0U, DDRB & _BV(2));
-    ASSERT_EQ_CHAR(1, in.val);
+    ASSERT_EQ_U8(0U, DDRB & _BV(2));
+    ASSERT_EQ_U8(1U, in.val);
 }
 
 TEST_CASE(test_view_port_d_allows_pins_2_through_7_only) {
@@ -74,12 +74,12 @@ TEST_CASE(test_view_port_d_allows_pins_2_through_7_only) {
 TEST_CASE(test_view_rejects_invalid_ports_and_positions) {
     avr_io_mock_reset();
 
-    port_t port_c = {.port = 'C', .position = 0, .dir = 1, .val = 1};
-    port_t port_e = {.port = 'E', .position = 0, .dir = 1, .val = 1};
-    port_t bad_pos_a = {.port = 'A', .position = 8, .dir = 1, .val = 1};
-    port_t bad_pos_b = {.port = 'B', .position = 8, .dir = 1, .val = 1};
-    port_t bad_pos_d = {.port = 'D', .position = 8, .dir = 1, .val = 1};
-    port_t neg_pos_a = {.port = 'A', .position = (char)-1, .dir = 1, .val = 1};
+    port_t port_c = {.port = (char)(uint8_t)'C', .position = 0, .dir = 1, .val = 1};
+    port_t port_e = {.port = (char)(uint8_t)'E', .position = 0, .dir = 1, .val = 1};
+    port_t bad_pos_a = {.port = (char)(uint8_t)'A', .position = 8, .dir = 1, .val = 1};
+    port_t bad_pos_b = {.port = (char)(uint8_t)'B', .position = 8, .dir = 1, .val = 1};
+    port_t bad_pos_d = {.port = (char)(uint8_t)'D', .position = 8, .dir = 1, .val = 1};
+    port_t neg_pos_a = {.port = (char)(uint8_t)'A', .position = (char)(uint8_t)-1, .dir = 1, .val = 1};
 
     ASSERT_EQ_INT(-1, view_render_pin(NULL));
     ASSERT_EQ_INT(-1, view_render_pin(&port_c));

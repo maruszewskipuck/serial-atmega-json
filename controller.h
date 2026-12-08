@@ -20,10 +20,23 @@
 #include "usart.h"
 #define JSON_SIZE 128
 #define JSON_MAX_TOKENS 32
-#define JSON_TOO_LONG 2
 #define CHAR_ZERO 48
 #define CHAR_ONE 49
-#define CHAR_NINE 57 
+#define CHAR_NINE 57
+
+/* Compact serial debug/status codes (see README.md for full descriptions) */
+#define LOG_OK            "!K"
+#define LOG_ERR_TOO_LONG  "!L"
+#define LOG_ERR_JSON      "!J"
+#define LOG_ERR_NOT_OBJ   "!O"
+#define LOG_ERR_PORT_LEN  "!P"
+#define LOG_ERR_DIR_LEN   "!D"
+#define LOG_ERR_DIR_RANGE "!d"
+#define LOG_ERR_VAL_LEN   "!V"
+#define LOG_ERR_VAL_RANGE "!v"
+#define LOG_ERR_POS_LEN   "!S"
+#define LOG_ERR_POS_RANGE "!s"
+#define LOG_ERR_PROCESS   "!E"
 
 
 
@@ -39,7 +52,6 @@ typedef struct {
     char str [JSON_SIZE]; /**< Bufor znakowy na przychodzący komunikat JSON. */
     char * end_ptr;       /**< Wskaźnik na bieżącą pozycję zapisu (koniec napisu) w buforze @c str. */
     char counter;         /**< Licznik bieżącego poziomu zagnieżdżenia nawiasów klamrowych ('{' / '}'). */
-    int i;                /**< Zmienna pomocnicza iteratora tokenów. */
     int r;                /**< Liczba tokenów zwrócona przez @c jsmn_parse (lub ujemny kod błędu). */
     char has_body;        /**< Flaga informująca o odebraniu co najmniej jednego otwierającego nawiasu '{'. */
     jsmn_parser p;        /**< Instancja parsera JSMN. */

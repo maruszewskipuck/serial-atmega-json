@@ -5,6 +5,7 @@
 #ifndef TEST_FRAMEWORK_H
 #define TEST_FRAMEWORK_H
 
+#include <stdint.h>
 #include <stdio.h>
 #include <string.h>
 
@@ -69,17 +70,20 @@ static int tf_current_failed = 0;
         }                                                                      \
     } while (0)
 
-#define ASSERT_EQ_CHAR(expected, actual)                                       \
+#define ASSERT_EQ_U8(expected, actual)                                         \
     do {                                                                       \
-        int _e = (int)(unsigned char)(expected);                               \
-        int _a = (int)(unsigned char)(actual);                                 \
+        uint8_t _e = (uint8_t)(expected);                                      \
+        uint8_t _a = (uint8_t)(actual);                                        \
         if (_e != _a) {                                                        \
-            TF_FAIL("ASSERT_EQ_CHAR failed: expected '%c' (0x%02X), got '%c' " \
+            TF_FAIL("ASSERT_EQ_U8 failed: expected '%c' (0x%02X), got '%c' "   \
                     "(0x%02X) (%s)",                                           \
-                    (_e >= 32 && _e < 127) ? _e : '?', _e,                     \
-                    (_a >= 32 && _a < 127) ? _a : '?', _a, #actual);           \
+                    (_e >= 32U && _e < 127U) ? (int)_e : '?', (unsigned)_e,    \
+                    (_a >= 32U && _a < 127U) ? (int)_a : '?', (unsigned)_a,    \
+                    #actual);                                                  \
         }                                                                      \
     } while (0)
+
+#define ASSERT_EQ_CHAR(expected, actual) ASSERT_EQ_U8((expected), (actual))
 
 #define ASSERT_STR_EQ(expected, actual)                                        \
     do {                                                                       \
