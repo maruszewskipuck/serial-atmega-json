@@ -231,6 +231,96 @@ TEST_CASE(test_controller_extern_json_singleton_links) {
     ASSERT_EQ_INT(0, json_ready(&json));
 }
 
+/* Regression test: corrupted out-of-range end_ptr must never write outside json_t.str. */
+TEST_CASE(test_json_push_char_recovers_from_out_of_range_end_ptr) {
+    struct {
+        unsigned char guard_before[16];
+        json_t j;
+        unsigned char guard_after[16];
+    } box;
+
+    memset(box.guard_before, 0xAA, sizeof(box.guard_before));
+    memset(box.guard_after, 0xAA, sizeof(box.guard_after));
+    json_init(&box.j);
+
+    /* Pointer below json->str */
+    box.j.end_ptr = box.j.str - 4;
+    ASSERT_EQ_INT(0, json_push_char(&box.j, '{'));
+    ASSERT_TRUE(box.j.end_ptr == box.j.str + 1);
+    ASSERT_STR_EQ("{", box.j.str);
+
+    /* Pointer past json->str + JSON_SIZE */
+    box.j.end_ptr = box.j.str + JSON_SIZE + 4;
+    ASSERT_EQ_INT(0, json_push_char(&box.j, '{'));
+    ASSERT_TRUE(box.j.end_ptr == box.j.str + 1);
+    ASSERT_STR_EQ("{", box.j.str);
+
+    for (size_t i = 0; i < sizeof(box.guard_before); i++) {
+        ASSERT_EQ_UINT(0xAAU, box.guard_before[i]);
+        ASSERT_EQ_UINT(0xAAU, box.guard_after[i]);
+    }
+}
+
+/* Regression test: stray '}' before '{' must not underflow counter into false readiness. */
+TEST_CASE(test_json_push_char_prevents_brace_counter_underflow) {
+    json_t j;
+    json_init(&j);
+
+    ASSERT_EQ_INT(0, json_push_char(&j, '}'));
+    ASSERT_EQ_INT(0, (int)j.counter);
+    ASSERT_EQ_INT(0, (int)j.has_body);
+    ASSERT_EQ_INT(0, json_ready(&j));
+
+    ASSERT_EQ_INT(0, json_push_char(&j, '{'));
+    ASSERT_EQ_INT(1, (int)j.counter);
+    ASSERT_EQ_INT(1, (int)j.has_body);
+    ASSERT_EQ_INT(0, json_ready(&j));
+}
+
+/* Regression test: dangling key at end of token array (including exact JSON_MAX_TOKENS)
+ * must not read cr->json.t[i+1] out of bounds. */
+TEST_CASE(test_controller_process_rejects_dangling_key_without_oob) {
+    controller_t cr;
+
+    /* Dangling key as final token */
+    setup_controller(&cr);
+    push_string(&cr.json, "{\"port\"}");
+    controller_process(&cr);
+    ASSERT_EQ_INT(0, observer_calls);
+    ASSERT_STR_CONTAINS(usart_mock_output(), "port.badlen");
+
+    /* Exact JSON_MAX_TOKENS (32): 1 object + 15 key/val pairs (30 tokens) + 1 dangling "port" */
+    setup_controller(&cr);
+    push_string(&cr.json,
+                "{\"a\":1,\"b\":1,\"c\":1,\"d\":1,\"e\":1,\"f\":1,\"g\":1,\"h\":1,"
+                "\"i\":1,\"j\":1,\"k\":1,\"l\":1,\"m\":1,\"n\":1,\"o\":1,\"port\"}");
+    controller_process(&cr);
+    ASSERT_EQ_INT(0, observer_calls);
+    ASSERT_STR_CONTAINS(usart_mock_output(), "port.badlen");
+}
+
+/* Regression test: non-NUL-terminated str buffer must not cause unbounded strlen read. */
+TEST_CASE(test_controller_process_handles_unterminated_buffer_safely) {
+    controller_t cr;
+    setup_controller(&cr);
+
+    memset(cr.json.str, 'x', JSON_SIZE);
+    controller_process(&cr);
+
+    ASSERT_EQ_INT(0, observer_calls);
+    ASSERT_TRUE(cr.json.end_ptr == cr.json.str);
+    ASSERT_STR_EQ("", cr.json.str);
+}
+
+/* Regression test: NULL arguments to controller/json APIs fail safely without dereferencing. */
+TEST_CASE(test_controller_null_pointer_guards) {
+    json_init(NULL);
+    ASSERT_EQ_INT(-1, json_clear(NULL));
+    ASSERT_EQ_INT(0, json_ready(NULL));
+    ASSERT_EQ_INT(1, json_push_char(NULL, '{'));
+    controller_process(NULL);
+}
+
 int main(void) {
     RUN_TEST(test_json_init_and_clear_reset_state);
     RUN_TEST(test_json_push_char_tracks_brace_balance);
@@ -241,5 +331,10 @@ int main(void) {
     RUN_TEST(test_controller_process_reports_model_update_failure);
     RUN_TEST(test_controller_process_validates_field_lengths_and_ranges);
     RUN_TEST(test_controller_extern_json_singleton_links);
+    RUN_TEST(test_json_push_char_recovers_from_out_of_range_end_ptr);
+    RUN_TEST(test_json_push_char_prevents_brace_counter_underflow);
+    RUN_TEST(test_controller_process_rejects_dangling_key_without_oob);
+    RUN_TEST(test_controller_process_handles_unterminated_buffer_safely);
+    RUN_TEST(test_controller_null_pointer_guards);
     TEST_SUMMARY("test_controller");
 }

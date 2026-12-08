@@ -41,7 +41,7 @@
             "files": [
                 {
                     "include": "**/*",
-                    "exclude": "**/@(build|_build|out|cmake|.vscode|host-app)/**/*"
+                    "exclude": "**/@(build|_build|out|cmake|.vscode|host-app|tests)/**/*"
                 }
             ]
         }

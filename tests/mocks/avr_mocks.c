@@ -28,6 +28,7 @@ volatile uint8_t UCSRC = 0;
 volatile uint8_t UDR = 0;
 volatile uint8_t UBRRL = 0;
 volatile uint8_t UBRRH = 0;
+volatile uint8_t SREG = 0;
 
 size_t avr_eeprom_read_count = 0;
 size_t avr_eeprom_write_count = 0;
@@ -52,6 +53,7 @@ void avr_io_mock_reset(void) {
     UDR = 0;
     UBRRL = 0;
     UBRRH = 0;
+    SREG = 0;
 }
 
 void avr_eeprom_mock_reset(void) {

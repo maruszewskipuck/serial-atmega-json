@@ -138,6 +138,22 @@ TEST_CASE(test_model_get_pin_rejects_out_of_range) {
     port_t out = {0};
     ASSERT_EQ_CHAR((char)-1, model_get_pin('Z', 0, &out));
     ASSERT_EQ_CHAR((char)-1, model_get_pin('A', 8, &out));
+    ASSERT_EQ_CHAR((char)-1, model_get_pin('A', (char)-5, &out));
+}
+
+TEST_CASE(test_model_rejects_null_pointers_and_negative_positions) {
+    reset_test_state();
+    model_init(spy_observer);
+    observer_call_count = 0;
+
+    ASSERT_EQ_CHAR((char)-1, model_update_pin(NULL));
+    ASSERT_EQ_CHAR((char)-1, model_update_and_persist_pin(NULL));
+    ASSERT_EQ_CHAR((char)-1, model_get_pin('A', 0, NULL));
+
+    port_t neg_pos = {.port = 'A', .position = (char)-5, .dir = 1, .val = 1};
+    ASSERT_EQ_CHAR((char)-1, model_update_pin(&neg_pos));
+    ASSERT_EQ_CHAR((char)-1, model_update_and_persist_pin(&neg_pos));
+    ASSERT_EQ_INT(0, observer_call_count);
 }
 
 int main(void) {
@@ -148,5 +164,6 @@ int main(void) {
     RUN_TEST(test_model_update_pin_fails_without_observer);
     RUN_TEST(test_model_update_and_persist_pin_survives_reinit);
     RUN_TEST(test_model_get_pin_rejects_out_of_range);
+    RUN_TEST(test_model_rejects_null_pointers_and_negative_positions);
     TEST_SUMMARY("test_model");
 }

@@ -7,13 +7,13 @@
 #include "model.h"
 
 #define MAX_PORTS 32
-//#define V_2           //odkomentowac zeby sprawdzic czy zadziala tak samo
-//----------------OBSLUGA TYPU port_t---------------
+//#define V_2           //odkomentować, żeby sprawdzić czy zadziała tak samo
+//----------------OBSŁUGA TYPU port_t---------------
 
 //PRIVATE:
-static port_t EEMEM ports_eeprom[MAX_PORTS];//deklaracja pola pamieci EEPROM
-static port_t ports[MAX_PORTS] = {};//tutaj trafiaja instancje obiektow z pamieci EEPROM do RAM(z tego normalnie korzystamy) PRYWATNE POLE
-static model_observer_t on_change_callback = NULL;//odwzorowuje logike programu na rejsestry    PRYWATNE POLE
+static port_t EEMEM ports_eeprom[MAX_PORTS];//deklaracja pola pamięci EEPROM
+static port_t ports[MAX_PORTS] = {};//tutaj trafiają instancje obiektów z pamięci EEPROM do RAM (z tego normalnie korzystamy) PRYWATNE POLE
+static model_observer_t on_change_callback = NULL;//odwzorowuje logikę programu na rejestry    PRYWATNE POLE
 
 /**
  * @brief Wyznacza liniowy indeks pinu w wewnętrznej tablicy @c ports.
@@ -23,13 +23,17 @@ static model_observer_t on_change_callback = NULL;//odwzorowuje logike programu 
  * @return Indeks z zakresu 0–31 w przypadku poprawnych parametrów lub -1 przy błędnych danych.
  */
 static int get_index(const char port, const char pos){
-    if(port<'A' || port >'D' || pos > 7) return -1;
-    else return (port -'A') * 8 + pos;// przy zalozeniu poprawnej kolejnosci w pamieci to powinno dzialac
+    unsigned char uport = (unsigned char)port;
+    unsigned char upos = (unsigned char)pos;
+    if(uport < (unsigned char)'A' || uport > (unsigned char)'D' || upos > 7U) return -1;
+    int idx = (int)(uport - (unsigned char)'A') * 8 + (int)upos;
+    if(idx < 0 || idx >= MAX_PORTS) return -1;
+    return idx;
 }
 
 
 
-//ladniejsze funkcje
+//ładniejsze funkcje
 /**
  * @brief Zapisuje strukturę konfiguracji pinu spod podanego indeksu do pamięci nieulotnej EEPROM.
  *
@@ -37,7 +41,7 @@ static int get_index(const char port, const char pos){
  */
 static void save_port(int index){
     if(index < 0 || index >= MAX_PORTS) return;
-    eeprom_update_block((const void *)(&ports[index]), (void *)(&ports_eeprom[index]), sizeof(port_t));//do komorek EEPROM mozna sie dostac tylko przez biblioteke
+    eeprom_update_block((const void *)(&ports[index]), (void *)(&ports_eeprom[index]), sizeof(port_t));//do komórek EEPROM można się dostać tylko przez bibliotekę
 }
 
 /**
@@ -47,33 +51,35 @@ static void save_port(int index){
  */
 static void load_port(int index){
     if(index < 0 || index >= MAX_PORTS) return;
-    eeprom_read_block((void *)(&ports[index]), (const void *)(&ports_eeprom[index]), sizeof(port_t));//do komorek EEPROM mozna sie dostac tylko przez biblioteke
+    eeprom_read_block((void *)(&ports[index]), (const void *)(&ports_eeprom[index]), sizeof(port_t));//do komórek EEPROM można się dostać tylko przez bibliotekę
 }
 
 //PUBLIC:
 
 void model_init(model_observer_t observer){
-    on_change_callback = observer;//pieknie ukryty wskaznik funkcji
+    on_change_callback = observer;//pięknie ukryty wskaźnik funkcji
     for(int i=0;i<MAX_PORTS;i++){
 
         load_port(i);
 
-        if(ports[i].port <'A' || ports[i].port > 'D' ){//gdyby w EEPROM byly 0xFF, lub 0x00, to poprawiamy na sensowne wartosci
+        char expected_port = (char)('A' + (i / 8));
+        char expected_pos = (char)(i % 8);
+        if(ports[i].port != expected_port || ports[i].position != expected_pos){//gdyby w EEPROM były 0xFF, 0x00 lub uszkodzone dane, to poprawiamy na sensowne wartości
             
-            (ports[i]).port = 'A'+ (i / 8); 
-            (ports[i]).dir = 0;//ustawia pin domyslnie jako IN
-            (ports[i]).position = i % 8; //position = [0:8]
+            (ports[i]).port = expected_port; 
+            (ports[i]).dir = 0;//ustawia pin domyślnie jako IN
+            (ports[i]).position = expected_pos; //position = [0:7]
             (ports[i]).val = 0;// !!!!!!!!!!!!!                NIE WIEM CZY DOBRZE !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! 
 
             save_port(i);
 
         }
-        if(on_change_callback){ //tak ludzie robia to ja tez tak zrobie
-            on_change_callback(ports + i);// przekazuje robote do view
+        if(on_change_callback){ //tak ludzie robią, to ja też tak zrobię
+            on_change_callback(ports + i);// przekazuje robotę do view
         }
         else{
             //println("e!!! brak VIEW!!!");//nullptr
-            //mozna by dac jakies goto: reset czy cos ale to malo wazne
+            //można by dać jakieś goto: reset czy coś, ale to mało ważne
         }
     }
 }
@@ -81,9 +87,12 @@ void model_init(model_observer_t observer){
 
 
 char model_update_pin(port_t *new_cfg){
+    if(new_cfg == NULL){
+        return -1;
+    }
     if(on_change_callback){
         int i = get_index(new_cfg->port,new_cfg->position);
-        if(i== -1) return i;
+        if(i < 0 || i >= MAX_PORTS) return -1;
         ports[i].dir = new_cfg->dir;
         ports[i].val = new_cfg->val;
         on_change_callback(new_cfg);
@@ -93,16 +102,23 @@ char model_update_pin(port_t *new_cfg){
         
 }
 char model_update_and_persist_pin(port_t *new_cfg){
+    if(new_cfg == NULL){
+        return -1;
+    }
     if(model_update_pin(new_cfg) == 0){
         int i = get_index(new_cfg->port, new_cfg->position);
+        if(i < 0 || i >= MAX_PORTS) return -1;
         save_port(i);
         return 0;
     }
     return -1;
 }
 char model_get_pin(char port, char pos, port_t *out_cfg){
+    if(out_cfg == NULL){
+        return -1;
+    }
     int i = get_index(port,pos);
-    if(i == -1) return -1;
+    if(i < 0 || i >= MAX_PORTS) return -1;
     out_cfg->dir = ports[i].dir;
     out_cfg->position = ports[i].position;
     out_cfg->port = ports[i].port;

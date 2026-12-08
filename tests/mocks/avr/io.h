@@ -50,6 +50,9 @@ extern volatile uint8_t UDR;
 extern volatile uint8_t UBRRL;
 extern volatile uint8_t UBRRH;
 
+/* Fake status register */
+extern volatile uint8_t SREG;
+
 /** Reset all fake AVR registers to power-on defaults (0). */
 void avr_io_mock_reset(void);
 

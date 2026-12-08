@@ -79,12 +79,26 @@ TEST_CASE(test_view_rejects_invalid_ports_and_positions) {
     port_t bad_pos_a = {.port = 'A', .position = 8, .dir = 1, .val = 1};
     port_t bad_pos_b = {.port = 'B', .position = 8, .dir = 1, .val = 1};
     port_t bad_pos_d = {.port = 'D', .position = 8, .dir = 1, .val = 1};
+    port_t neg_pos_a = {.port = 'A', .position = (char)-1, .dir = 1, .val = 1};
 
+    ASSERT_EQ_INT(-1, view_render_pin(NULL));
     ASSERT_EQ_INT(-1, view_render_pin(&port_c));
     ASSERT_EQ_INT(-1, view_render_pin(&port_e));
     ASSERT_EQ_INT(-1, view_render_pin(&bad_pos_a));
     ASSERT_EQ_INT(-1, view_render_pin(&bad_pos_b));
     ASSERT_EQ_INT(-1, view_render_pin(&bad_pos_d));
+    ASSERT_EQ_INT(-1, view_render_pin(&neg_pos_a));
+    ASSERT_EQ_UINT(0U, DDRA);
+    ASSERT_EQ_UINT(0U, PORTA);
+}
+
+TEST_CASE(test_view_multi_bit_val_only_modifies_target_pin) {
+    avr_io_mock_reset();
+
+    port_t wide = {.port = 'A', .position = 2, .dir = 1, .val = 0x0F};
+    ASSERT_EQ_INT(0, view_render_pin(&wide));
+    ASSERT_EQ_UINT(_BV(2), DDRA);
+    ASSERT_EQ_UINT(_BV(2), PORTA);
 }
 
 int main(void) {
@@ -93,5 +107,6 @@ int main(void) {
     RUN_TEST(test_view_port_b_output_and_input);
     RUN_TEST(test_view_port_d_allows_pins_2_through_7_only);
     RUN_TEST(test_view_rejects_invalid_ports_and_positions);
+    RUN_TEST(test_view_multi_bit_val_only_modifies_target_pin);
     TEST_SUMMARY("test_view");
 }

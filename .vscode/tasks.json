@@ -1,0 +1,55 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Tests: Build & Run Firmware Unit Tests",
+            "type": "shell",
+            "command": "cmake",
+            "args": [
+                "--workflow",
+                "--preset",
+                "unit"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}/tests"
+            },
+            "group": "test",
+            "problemMatcher": "$gcc"
+        },
+        {
+            "label": "Checks: Run All Tests & Static Checks",
+            "type": "shell",
+            "command": "cmake",
+            "args": [
+                "--workflow",
+                "--preset",
+                "checks"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}/tests"
+            },
+            "group": {
+                "kind": "test",
+                "isDefault": true
+            },
+            "problemMatcher": "$gcc"
+        },
+        {
+            "label": "Checks: Run GCC Static Analyzer",
+            "type": "shell",
+            "command": "cmake",
+            "args": [
+                "--build",
+                "--preset",
+                "host-tests",
+                "--target",
+                "check-analyzer"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}/tests"
+            },
+            "group": "test",
+            "problemMatcher": "$gcc"
+        }
+    ]
+}

@@ -9,8 +9,9 @@
 #include <xc.h>
 #include <avr/interrupt.h>
 #include <avr/io.h>
-//#include <stdlib.h>
-#include<stdbool.h>
+#include <stdbool.h>
+#include <stddef.h>
+#include <stdint.h>
 #include "controller.h"
 #include "model.h"
 #include "view.h"
@@ -18,7 +19,7 @@
 
 
 
-#define USART_BAUDRATE 9600 //zaczynamy z najmniejsza mozliwa predkoscia transmisji
+#define USART_BAUDRATE 9600 //zaczynamy z najmniejszą możliwą prędkością transmisji
 #define BAUD_PRESCALE (((F_CPU / (USART_BAUDRATE * 16UL))) - 1) //wyliczanie parametru UBRR
 #define END_CHARACTER 13
 
@@ -42,11 +43,11 @@ volatile char events = 0;
 /**
  * @brief Struktura bufora kołowego (circular buffer) dla danych odbieranych szeregowo.
  */
-typedef struct {//czesto spotykane w internecie rozwiazanie problematyki malutkiego buforka w ciasnej pamieci 
+typedef struct {//często spotykane w internecie rozwiązanie problematyki malutkiego buforka w ciasnej pamięci 
     volatile char * const buffer; /**< Wskaźnik na początek tablicy przechowującej bajty bufora. */
-    volatile short head;          /**< Indeks miejsca zapisu kolejnego znaku (inkrementowany po zapisie). */
-    volatile short tail;          /**< Indeks miejsca odczytu najstarszego znaku z bufora. */
-    const short maxlen;           /**< Maksymalny rozmiar (pojemność tablicy) bufora kołowego. */
+    volatile uint8_t head;        /**< Indeks miejsca zapisu kolejnego znaku (inkrementowany po zapisie). */
+    volatile uint8_t tail;        /**< Indeks miejsca odczytu najstarszego znaku z bufora. */
+    const uint8_t maxlen;         /**< Maksymalny rozmiar (pojemność tablicy) bufora kołowego. */
 }circ_buff_t; 
 
 
@@ -58,68 +59,91 @@ void clock_init(void);
 
 
 //-----------------BUFOR RX-DEFINICJA------------
-#define RX_BYTE_SIZE 8
+#define RX_BYTE_SIZE 32
 
 volatile char buffer_array[RX_BYTE_SIZE];
 circ_buff_t rx_buffer = {buffer_array,0,0,RX_BYTE_SIZE};
+static controller_t cr;
 
 
-//-----------------FUNKCJE struktury danych--------------
+//-----------------FUNKCJE struktury danych-------
 
 
 
 /**
  * @brief Wstawia pojedynczy bajt danych na koniec bufora kołowego.
  *
- * Operacja jest wykonywana w sekcji krytycznej (tymczasowe wyłączenie przerwań przez @c cli()/@c sei()),
+ * Operacja jest wykonywana w sekcji krytycznej (zapis/odtworzenie @c SREG i @c cli()),
  * aby zapobiec wyścigom z procedurą przerwania odbiorczego USART.
  *
  * @param c    Wskaźnik na strukturę bufora kołowego @ref circ_buff_t.
  * @param data Bajt (znak) przeznaczony do zapisania w buforze.
- * @return 0 w przypadku powodzenia, -1 gdy bufor jest przepełniony.
+ * @return 0 w przypadku powodzenia, -1 gdy bufor jest przepełniony lub ma nieprawidłowy stan.
  */
 short circ_buff_push(circ_buff_t *c, char data){
-    short next;
-    cli();//wstrzymanie obslugi przerwan na czas dostepu do zmiennych dostepnych dla przerwania RX
-    next = c->head +1;
-    if(next >= c->maxlen){// domkniecie petli indeksowej 
+    if(c == NULL || c->buffer == NULL || c->maxlen == 0){
+        return -1;
+    }
+    uint8_t sreg = SREG;
+    cli();//wstrzymanie obsługi przerwań na czas dostępu do zmiennych dostępnych dla przerwania RX
+    uint8_t head = c->head;
+    uint8_t tail = c->tail;
+    if(head >= c->maxlen || tail >= c->maxlen){
+        c->head = 0;
+        c->tail = 0;
+        SREG = sreg;
+        return -1;
+    }
+    uint8_t next = (uint8_t)(head + 1U);
+    if(next >= c->maxlen){// domknięcie pętli indeksowej 
         next = 0;
     }
-    if(next == c->tail){//blad bufora- BUFOR PRZEPELNIONY -TODO - koniecznie przetestowac dla roznych rozmiarow i BAUDrate!!!
-        sei();
+    if(next == tail){//błąd bufora - BUFOR PRZEPEŁNIONY
+        SREG = sreg;
         return -1;
     }
     
-    c->buffer[c->head] = data;
+    c->buffer[head] = data;
     c->head = next;
-    sei();
+    SREG = sreg;
     return 0;//sukces
 }
 
 /**
  * @brief Pobiera najstarszy bajt danych z początku bufora kołowego.
  *
- * Operacja jest chroniona sekcją krytyczną (@c cli()/@c sei()) przed równoczesnym dostępem
- * ze strony przerwania USART.
+ * Operacja jest chroniona sekcją krytyczną (zapis/odtworzenie @c SREG i @c cli())
+ * przed równoczesnym dostępem ze strony przerwania USART.
  *
  * @param      c    Wskaźnik na strukturę bufora kołowego @ref circ_buff_t.
  * @param[out] data Wskaźnik na zmienną, do której zostanie zapisany odczytany bajt.
- * @return 0 w przypadku powodzenia, -1 gdy bufor jest pusty.
+ * @return 0 w przypadku powodzenia, -1 gdy bufor jest pusty lub ma nieprawidłowy stan.
  */
 short circ_buff_pop(circ_buff_t *c, char *data) {
-    int next;
-    cli();
-    if(c->head == c->tail){//BUFOR PUSTY koniecznie sprawdzic warunek przy odbiorze znaku -inaczej pojawia sis trudne bugi!!!
-        sei();
+    if(c == NULL || c->buffer == NULL || c->maxlen == 0 || data == NULL){
         return -1;
     }
-    next = c->tail + 1;
-    if(next >= c->maxlen){//domkniecie petli indeksowej dla indeksu tail
+    uint8_t sreg = SREG;
+    cli();
+    uint8_t head = c->head;
+    uint8_t tail = c->tail;
+    if(head >= c->maxlen || tail >= c->maxlen){
+        c->head = 0;
+        c->tail = 0;
+        SREG = sreg;
+        return -1;
+    }
+    if(head == tail){//BUFOR PUSTY
+        SREG = sreg;
+        return -1;
+    }
+    uint8_t next = (uint8_t)(tail + 1U);
+    if(next >= c->maxlen){//domknięcie pętli indeksowej dla indeksu tail
         next = 0;
     }
-    *data = c->buffer[c->tail];
+    *data = c->buffer[tail];
     c->tail = next;
-    sei();
+    SREG = sreg;
     return 0;
 }
 /**
@@ -129,19 +153,31 @@ short circ_buff_pop(circ_buff_t *c, char *data) {
  * @return 1 jeśli bufor zawiera co najmniej jeden bajt (@c head != tail), 0 gdy jest pusty.
  */
 int hasNext(circ_buff_t *c){
-    if(c->head ==c->tail){
+    if(c == NULL || c->buffer == NULL || c->maxlen == 0){
         return 0;
     }
-    else return 1;
+    uint8_t sreg = SREG;
+    cli();
+    uint8_t head = c->head;
+    uint8_t tail = c->tail;
+    if(head >= c->maxlen || tail >= c->maxlen){
+        c->head = 0;
+        c->tail = 0;
+        SREG = sreg;
+        return 0;
+    }
+    int has_data = (head != tail) ? 1 : 0;
+    SREG = sreg;
+    return has_data;
 }
-//-----------KONIEC BLOKU BUFOROW-------------------
+//-----------KONIEC BLOKU BUFORÓW-------------------
 
 /**
  * @brief Funkcja pomocnicza inicjalizacji zegara (obecnie zaślepka z instrukcją @c NOP).
  */
 void clock_init(void)
 {
-    NOP();//nie rob nic ale daj si? debugowac
+    NOP();//nie rób nic, ale daj się debugować
 }
 
 
@@ -155,11 +191,12 @@ void clock_init(void)
  * @param ubrr Wartość dzielnika prędkości transmisji UBRR (obecnie w ciele funkcji używane jest makro @c BAUD_PRESCALE).
  */
 void serial_init(unsigned short ubrr){//sztywna konfiguracja  
+    (void)ubrr;
     //UBRRH = BAUD_PRESCALE >> 8;
     UBRRL = BAUD_PRESCALE;
-    UCSRB |= (_BV(RXEN)|_BV(TXEN)); //wlaczanie komunikacji szeregowej
-    UCSRB |= (_BV(RXCIE)/*|_BV(TXCIE)*/);//wlaczanie przerwan gotowosci
-    UCSRC |= (_BV(URSEL)|_BV(UCSZ0)|_BV(UCSZ1)); //ustawienie transmisji 8 bitow
+    UCSRB |= (_BV(RXEN)|_BV(TXEN)); //włączanie komunikacji szeregowej
+    UCSRB |= (_BV(RXCIE)/*|_BV(TXCIE)*/);//włączanie przerwań gotowości
+    UCSRC |= (_BV(URSEL)|_BV(UCSZ0)|_BV(UCSZ1)); //ustawienie transmisji 8 bitów
 }
 /**
  * @brief Procedura obsługi przerwania przepełnienia licznika Timer1.
@@ -181,19 +218,30 @@ ISR (TIMER1_OVF_vect)
  */
 ISR(USART_RXC_vect){
     char data = UDR;
-    short next;
-    if(data == 0)        //przyjeto, ze znak '\0' oznacza koniec transmisji
-        events |= _BV(RX_BUFFER_READY);  //
-    next = rx_buffer.head +1;
-    if(next >= rx_buffer.maxlen){// domkni?cie p?tli indeksowej 
+    if(data == 0)        //przyjęto, że znak '\0' oznacza koniec transmisji
+        events |= _BV(RX_BUFFER_READY);
+    if(rx_buffer.buffer == NULL || rx_buffer.maxlen == 0){
+        return;
+    }
+    uint8_t head = rx_buffer.head;
+    uint8_t tail = rx_buffer.tail;
+    if(head >= rx_buffer.maxlen || tail >= rx_buffer.maxlen){
+        rx_buffer.head = 0;
+        rx_buffer.tail = 0;
+        events |= _BV(RX_BUFFER_OVERFLOW_FLAG);
+        return;
+    }
+    uint8_t next = (uint8_t)(head + 1U);
+    if(next >= rx_buffer.maxlen){// domknięcie pętli indeksowej 
         next = 0;
     }
-    if(next == rx_buffer.tail){//b??d bufora- BUFOR PRZEPE?NIONY -   TODO - koniecznie przetestowa? dla r�?nych rozmiar�w i BAUDrate!!!
-        events |=_BV(RX_BUFFER_OVERFLOW_FLAG);
+    if(next == tail){//błąd bufora - BUFOR PRZEPEŁNIONY: odrzuć bajt, nie nadpisuj nieodczytanych danych
+        events |= _BV(RX_BUFFER_OVERFLOW_FLAG);
+        return;
     }
     
-    rx_buffer.buffer[rx_buffer.head] = (volatile short)data;
-    rx_buffer.head = (volatile short)next;   
+    rx_buffer.buffer[head] = data;
+    rx_buffer.head = next;
 }
 
 //TODO ALL
@@ -220,18 +268,20 @@ short receive_cstr(const char* str, size_t sz){
 int main(){
     serial_init(BAUD_PRESCALE);
     model_init(view_render_pin);
-    controller_t cr = {};
+    memset(&cr, 0, sizeof(cr));
+    json_init(&cr.json);
     //clock_init();
     sei();
     
     while(true){
         while(hasNext(&rx_buffer)){
             char c = 0;
-            circ_buff_pop(&rx_buffer,&c);
-            json_push_char(&cr.json,c);
-        }
-        if(json_ready(&cr.json)){
-            controller_process(&cr);
+            if(circ_buff_pop(&rx_buffer,&c) == 0){
+                json_push_char(&cr.json,c);
+                if(json_ready(&cr.json)){
+                    controller_process(&cr);
+                }
+            }
         }
     }
 

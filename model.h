@@ -28,14 +28,14 @@ typedef struct {
 //--------------------------PORT: DEKLARACJE FUNKCJI---------------------------
 
 //------------------------------MODEL: STRUKTURA--------------------------------
-//Z racji, ze c nie jest obiektowe, to do separacji rol wystarcza jedynie osobne
-//pliki i callbacki, potrzebne wtedy, gdy wymagana funkcjonalnosc lezy
-//poza odpowiedzialnoscia modelu. Dzieki temu bedzie mozna latwo
-//stworzyc klienta po drugiej stronie komunikacji szeregowej, wykorzystujac
-//generalnie ten sam controller i model, nawet main moze byc podobny,
-//tylko view bedzie wymagac przebudowy.
+//Z racji, że C nie jest obiektowe, to do separacji ról wystarczą jedynie osobne
+//pliki i callbacki, potrzebne wtedy, gdy wymagana funkcjonalność leży
+//poza odpowiedzialnością modelu. Dzięki temu będzie można łatwo
+//stworzyć klienta po drugiej stronie komunikacji szeregowej, wykorzystując
+//generalnie ten sam controller i model, nawet main może być podobny,
+//tylko view będzie wymagać przebudowy.
     
-// Callback powiadamiaj?cy "view" o zmianie konkretnego pinu
+// Callback powiadamiający "view" o zmianie konkretnego pinu
     
    
 
@@ -45,8 +45,8 @@ typedef struct {
  * @param changed_pin Wskaźnik na strukturę zmodyfikowanego pinu.
  * @return Kod statusu wykonania operacji w warstwie widoku (0 oznacza powodzenie).
  */
-typedef int (*model_observer_t)(port_t *changed_pin);//ukrycie tego ze to 
-//wskaznik do funkcji
+typedef int (*model_observer_t)(port_t *changed_pin);//ukrycie tego, że to 
+//wskaźnik do funkcji
   
 //--------------------------MODEL: DEKLARACJE FUNKCJI---------------------------    
 

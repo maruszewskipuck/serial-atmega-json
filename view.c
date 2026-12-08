@@ -8,21 +8,25 @@
 
 
 int view_render_pin(port_t * port){//
+    if(port == NULL){
+        return -1;
+    }
+    unsigned char pos = (unsigned char)port->position;
     switch(port->port){
         case 'A':
-            if(port->position < 8){
+            if(pos < 8U){
                     if(port->dir){
-                        DDRA |=_BV(port->position);
+                        DDRA |= _BV(pos);
                         if(port->val == 0)
-                            PORTA &= ~_BV(port->position);
+                            PORTA &= ~_BV(pos);
                         else
-                        PORTA |= port->val << port->position ;
+                            PORTA |= _BV(pos);
                         
                     }
                     else{
-                        DDRA &= ~_BV(port->position);
-                        PORTA |= PULLUP_MODE << port->position ;
-                        port->val = (PINA >> port->position) & 1;
+                        DDRA &= ~_BV(pos);
+                        PORTA |= (unsigned char)(PULLUP_MODE << pos);
+                        port->val = (PINA >> pos) & 1;
                         
                     }
                     break;
@@ -30,19 +34,19 @@ int view_render_pin(port_t * port){//
             else {return -1;}
             
         case 'B':
-            if(port->position < 8){
+            if(pos < 8U){
                     if(port->dir){
-                        DDRB |=_BV(port->position);
+                        DDRB |= _BV(pos);
                         if(port->val == 0)
-                            PORTB &= ~_BV(port->position);
+                            PORTB &= ~_BV(pos);
                         else
-                        PORTB |= port->val << port->position ;
+                            PORTB |= _BV(pos);
                         
                     }
                     else{
-                        DDRB &= ~_BV(port->position);
-                        PORTB |= PULLUP_MODE << port->position ;
-                        port->val = (PINB >> port->position) & 1;
+                        DDRB &= ~_BV(pos);
+                        PORTB |= (unsigned char)(PULLUP_MODE << pos);
+                        port->val = (PINB >> pos) & 1;
                         
                     }
                     break;
@@ -51,22 +55,22 @@ int view_render_pin(port_t * port){//
       /*     
         case 'C':
 #if PORT_C_LOCK ==1
-            if(port->position < 2 || (port->position > 5 && port->position<8)){
+            if(pos < 2U || (pos > 5U && pos < 8U)){
 #else             
-            if(port->position < 8){
+            if(pos < 8U){
 #endif
                     if(port->dir){
-                        DDRC |=_BV(port->position);
+                        DDRC |= _BV(pos);
                         if(port->val == 0)
-                            PORTC &= ~_BV(port->position);
+                            PORTC &= ~_BV(pos);
                         else
-                        PORTC |= port->val << port->position ;
+                            PORTC |= _BV(pos);
                         
                     }
                     else{
-                        DDRC &= ~_BV(port->position);
-                        PORTC |= PULLUP_MODE << port->position ;
-                        port->val = (PINC >> port->position) & 1;
+                        DDRC &= ~_BV(pos);
+                        PORTC |= (unsigned char)(PULLUP_MODE << pos);
+                        port->val = (PINC >> pos) & 1;
                         
                     }
                     break;
@@ -74,19 +78,19 @@ int view_render_pin(port_t * port){//
             else {return -1;}
             */ 
         case 'D':
-            if(port->position >1 && port->position < 8){
+            if(pos > 1U && pos < 8U){
                     if(port->dir){
-                        DDRD |=_BV(port->position);
+                        DDRD |= _BV(pos);
                         if(port->val == 0)
-                            PORTD &= ~_BV(port->position);
+                            PORTD &= ~_BV(pos);
                         else
-                            PORTD |= port->val << port->position ;
+                            PORTD |= _BV(pos);
                         
                     }
                     else{
-                        DDRD &= ~_BV(port->position);
-                        PORTD |= PULLUP_MODE << port->position ;
-                        port->val = (PIND >> port->position) & 1;
+                        DDRD &= ~_BV(pos);
+                        PORTD |= (unsigned char)(PULLUP_MODE << pos);
+                        port->val = (PIND >> pos) & 1;
                         
                     }
                     break;

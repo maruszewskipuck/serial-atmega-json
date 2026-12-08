@@ -12,12 +12,14 @@
 #include "jsmn.h"
 #undef JSMN_HEADER
 #include <string.h>
+#include <stdint.h>
 #include <avr/io.h>
 #include <stdlib.h>
 #include "model.h"
 #include "view.h"
 #include "usart.h"
 #define JSON_SIZE 128
+#define JSON_MAX_TOKENS 32
 #define JSON_TOO_LONG 2
 #define CHAR_ZERO 48
 #define CHAR_ONE 49
@@ -41,7 +43,7 @@ typedef struct {
     int r;                /**< Liczba tokenów zwrócona przez @c jsmn_parse (lub ujemny kod błędu). */
     char has_body;        /**< Flaga informująca o odebraniu co najmniej jednego otwierającego nawiasu '{'. */
     jsmn_parser p;        /**< Instancja parsera JSMN. */
-    jsmntok_t t[32];      /**< Tablica wyodrębnionych tokenów JSON. */
+    jsmntok_t t[JSON_MAX_TOKENS]; /**< Tablica wyodrębnionych tokenów JSON. */
 }json_t;
 
 /**
@@ -110,7 +112,7 @@ int json_ready(json_t * json);
 void controller_process(controller_t * controller );
 
 
-json_t json;//taki niby singleton
+extern json_t json;//taki niby singleton
 
 
 #ifdef	__cplusplus
